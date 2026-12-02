@@ -1045,7 +1045,7 @@
     const serviceLink = anchor.hasAttribute('data-dr-service');
     const cartEntry = isCartEntry(anchor);
     if (!productId && !serviceLink && !cartEntry) {
-      const product = anchor.dataset.action === 'cart' && options.products.find(product => String(product.id) === anchor.dataset.productId);
+      const product = anchor.dataset.action === 'cart' ? options.products.find(product => String(product.id) === anchor.dataset.productId) : null;
       const variant = product?.variants.find(variant => String(variant.id) === anchor.dataset.variantId);
       if (product && variant) {
         if (product.carpet || variant.reason === 'weight') {
@@ -1249,7 +1249,7 @@
       requestAnimationFrame(() => document.getElementById('catalog')?.scrollIntoView({block: 'start'}));
     }
     try {
-      const response = await fetch(base + '/_s/druzhba-catalog.json?v=d7ebde7c82be', {credentials: 'same-origin'});
+      const response = await fetch(base + '/_s/druzhba-catalog.json?v=0b6e53492563', {credentials: 'same-origin'});
       if (!response.ok) throw new Error('catalog');
       options = await response.json();
       const parts = new Intl.DateTimeFormat('en-CA', {timeZone: 'Asia/Yekaterinburg', year: 'numeric', month: '2-digit', day: '2-digit'}).formatToParts(new Date());
