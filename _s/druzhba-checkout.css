@@ -899,3 +899,12 @@ body.dr-unified.dr-catalog-page .dr-catalog-shell :focus-visible { outline: 3px 
   body.dr-unified.dr-catalog-page .dr-catalog-shell .zone-products__media * { transition: none !important; animation: none !important; }
   body.dr-unified.dr-catalog-page .dr-catalog-shell .zone-products__media .component-image__image { scale: 1 !important; }
 }
+/* Same-route selector actions and unobtrusive confirmation for exact-price entries. */
+.dr-selector-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px}
+.dr-entry-status{position:fixed;z-index:10001;left:24px;bottom:max(24px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;box-sizing:border-box;max-width:min(640px,calc(100vw - 128px));padding:10px 14px;border:1px solid #b9d4d8;border-radius:12px;background:#f7fbfc;color:#1f6f7a;box-shadow:0 4px 20px #1f6f7a16;font:400 14px/20px var(--dr-font,'Golos Text',Arial,sans-serif)}
+.dr-entry-status[hidden]{display:none!important}
+.dr-entry-status>span{min-width:0}
+.dr-entry-status button{flex:0 0 auto;min-height:32px;border:0;padding:4px 0;background:transparent;color:inherit;font:500 14px/20px var(--dr-font,'Golos Text',Arial,sans-serif);text-decoration:underline;cursor:pointer}
+.dr-entry-status.is-error{color:#a3261b}
+#druzhba-items{overscroll-behavior:contain}
+@media(max-width:740px){.dr-selector-actions{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr)}.dr-selector-actions :is(.dr-primary,.dr-secondary){width:100%}.dr-entry-status{left:12px;bottom:max(18px,env(safe-area-inset-bottom));max-width:calc(100vw - 96px);padding:10px 12px;gap:8px}}

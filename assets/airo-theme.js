@@ -125,6 +125,40 @@
       node.replaceWith(heading);return heading;
     };
     const headingText=node=>{const copy=node?.cloneNode(true);if(!copy)return '';copy.querySelectorAll('br').forEach(br=>br.replaceWith(' '));return copy.textContent.replace(/\s+/g,' ').trim();};
+    const strokes = {
+      shield: 'M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z M9 12l2 2 4-4',
+      check: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z M8 12l2.5 2.5L16 9',
+      truck: 'M3 5h12v12H3z M15 10h3l3 3v4h-6 M6 17a2 2 0 1 0 4 0 M16 17a2 2 0 1 0 4 0',
+      chat: 'M20 11a7.5 7.5 0 0 1-7.5 7.5H5l1.5-3A7.5 7.5 0 1 1 20 11Z M8 11h9 M8 14h6',
+      camera: 'M3 7h4l2-3h6l2 3h4v13H3z M16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
+    };
+    function lineIcon(kind) {
+      const item = document.createElement('span');
+      item.className = 'component-icon airo-line-icon';
+      item.setAttribute('aria-hidden', 'true');
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg');
+      const path = document.createElementNS(ns, 'path');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      path.setAttribute('d', strokes[kind]);
+      svg.append(path);
+      item.append(svg);
+      return item;
+    }
+
+    function unifyHeroIcons(block) {
+      for (const slot of block.querySelectorAll('.airo-hero-icon-slot')) {
+        if (slot.querySelector('[data-img-url*="/shield.svg"]')) slot.replaceChildren(lineIcon('shield'));
+      }
+      for (const original of block.querySelectorAll('.component-icon[data-img-url]:not(.btn-icon)')) {
+        const asset = original.dataset.imgUrl;
+        const kind = /shield|verified-user/.test(asset) ? 'shield'
+          : /circle-chevron-down|verified-outlined|check-outlined/.test(asset) ? 'check'
+          : /\/truck\.svg/.test(asset) ? 'truck' : null;
+        if (kind) original.replaceWith(lineIcon(kind));
+      }
+    }
+
     const heroBlocks=[...main.querySelectorAll('[data-b-id="BUNDLE"]')];
     let canonicalHero=heroBlocks.find(block=>block.querySelector('h1'));
     if(!canonicalHero && localPath==='/company'){
@@ -146,6 +180,16 @@
     const normalizeHero = block => {
       if(block.dataset.airoHeroFlow)return;
       block.dataset.airoHeroFlow='true';
+      const heading = block.querySelector('h1');
+      const textileLead = 'Почистим от пятен и пыли,';
+      const copy = localPath === '/home' ? headingText(heading) : '';
+      if (copy.startsWith(textileLead)) {
+        const lead = document.createElement('span');
+        lead.className = 'airo-hero-lead';
+        lead.textContent = textileLead;
+        heading.replaceChildren(lead, ' ' + copy.slice(textileLead.length).trim());
+        block.classList.add('airo-textile-hero');
+      }
       const inlineForm=block.querySelector('form.inline.fields-count-1');
       if(inlineForm){
         block.classList.add('airo-hero-form');inlineForm.classList.add('airo-hero-inline-form');
@@ -158,6 +202,17 @@
           const mediaItem=qr.closest('.element-item');mediaItem?.classList.add('airo-qr-media-item');
           qr.classList.add('airo-qr-image');
           if(localPath==='/puh-pero')qr.querySelector('img')?.setAttribute('alt','QR-код для заказа через Telegram');
+          const telegram = zone.querySelector('a[href*="t.me/"]');
+          if (telegram && !qr.closest('a')) {
+            const qrLink = document.createElement('a');
+            qrLink.className = 'airo-qr-link';
+            qrLink.href = telegram.href;
+            qrLink.target = '_blank';
+            qrLink.rel = 'noopener';
+            qrLink.setAttribute('aria-label', 'Открыть Telegram');
+            qr.before(qrLink);
+            qrLink.append(qr);
+          }
           aside.append(zone);block.append(aside);
         }
       }
@@ -192,7 +247,28 @@
         for(const area of block.querySelectorAll('.free-area'))if(!area.querySelector('.element-text,.component-button,.component-image'))area.classList.add('airo-empty-media-area');
       }
       for(const badge of block.querySelectorAll('.element-content.flow-row'))if(badge.querySelector('.component-icon') && badge.querySelector('.element-text-wrap'))badge.classList.add('airo-hero-badge');
+      unifyHeroIcons(block);
     };
+    function normalizeShoeSteps(block) {
+      if (block.classList.contains('airo-shoe-steps')) return;
+      block.classList.add('airo-shoe-steps');
+      const icons = ['chat', 'truck', 'camera', 'truck'];
+      for (const [index, card] of [...block.querySelectorAll('.flexbe-card')].entries()) {
+        const original = card.querySelector('.component-icon');
+        if (original && icons[index]) original.replaceWith(lineIcon(icons[index]));
+      }
+    }
+
+    function normalizeCarpetResults(block) {
+      const gallery = block.querySelector('.flexbe-cards-slider:has(.state-container)');
+      if (!gallery || block.classList.contains('airo-carpet-results')) return;
+      block.classList.add('airo-carpet-results');
+      for (const image of gallery.querySelectorAll('.state-container img[data-src]')) {
+        image.loading = 'lazy';
+        if (!image.getAttribute('src')) image.src = image.dataset.src;
+      }
+    }
+
     const annotate = () => {
     const blocks = [...main.querySelectorAll('[data-b-id="BUNDLE"], [data-b-id="FOOTER"]')];
     for (const block of blocks) {
@@ -225,6 +301,9 @@
         }
       }
       if(block.dataset.id==='881794073')block.classList.add('airo-brand-banner');
+      if (localPath === '/clothes' && block.querySelector('.element-text--price')) block.classList.add('airo-clothing-prices');
+      if (localPath === '/footwear' && block.dataset.id === '587444') normalizeShoeSteps(block);
+      if (/^(?:\/carpets|\/carpets_stirka|\/chistka-kovrov|\/himchistka-kovrov|\/professionalnaya-chistka-kovrov)$/.test(localPath)) normalizeCarpetResults(block);
       if(block.classList.contains('airo-hero')){
         normalizeHero(block);
         if(localPath==='/footwear')block.classList.add('airo-hero-subject-blend');

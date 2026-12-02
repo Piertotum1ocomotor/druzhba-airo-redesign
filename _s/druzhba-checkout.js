@@ -37,8 +37,17 @@
   let selector;
   let activeCategory = '';
   let search = '';
-  let returnFocus;
   let returnToCart = false;
+  let selectorContext = null;
+  let pendingSelectorContext = null;
+  let closingSelectorFromHistory = false;
+  let entryStatus;
+  let entryStatusTimer;
+  const selectorHistoryKey = 'druzhbaItems';
+  const selectorContexts = new Map();
+  let selectorSequence = 0;
+  let selectorOpening = false;
+  let pendingNativeOffer = null;
   let draft = JSON.parse(JSON.stringify(initialDraft));
 
   try {
@@ -425,6 +434,7 @@
   function openReview(event, returning = false) {
     event?.preventDefault();
     if (isCheckout || !reviewDialog) return;
+    if (pendingSelectorContext) { pendingSelectorContext.afterClose = () => openReview(null, returning); return; }
     window.flexbe_cli.events.off('ui_cart_open.cart-widget');
     if (!returning) reviewFocus = document.activeElement;
     updateReview();
@@ -566,7 +576,8 @@
       </div>
       <div class="dr-products"></div>
       <p class="dr-selector-status" role="status" aria-live="polite"></p>
-      <div class="dr-selector-footer"><div><strong data-summary-total></strong><span data-summary-count></span><small data-summary-estimate hidden>Точную стоимость подтвердим с вами до начала чистки</small></div><button class="dr-primary" type="button" data-continue>Перейти к оформлению</button></div>`;
+      <div class="dr-selector-footer"><div><strong data-summary-total></strong><span data-summary-count></span><small data-summary-estimate hidden>Точную стоимость подтвердим с вами до начала чистки</small></div><div class="dr-selector-actions"><button class="dr-secondary" type="button" data-done>Готово</button><button class="dr-primary" type="button" data-continue>Перейти к оформлению</button></div></div>`;
+    selector.setAttribute('data-lenis-prevent', '');
     document.body.append(selector);
     const categories = [{id: '', name: 'Все услуги'}, ...options.categories];
     for (const category of categories) {
@@ -592,18 +603,17 @@
       renderProducts();
     });
     selector.querySelector('[data-close]').addEventListener('click', () => selector.close());
-    selector.addEventListener('close', async () => {
-      if (returnToCart) {
-        returnToCart = false;
-        openReview(null, true);
-      }
-      if (returnFocus?.isConnected) returnFocus.focus();
+    selector.querySelector('[data-done]').addEventListener('click', () => selector.close());
+    selector.addEventListener('click', event => {
+      if (event.target !== selector) return;
+      const box = selector.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) selector.close();
     });
+    selector.addEventListener('close', closeSelectorContext);
     selector.querySelector('[data-continue]').addEventListener('click', async () => {
       returnToCart = false;
+      if (selectorContext) selectorContext.continueToCheckout = true;
       selector.close();
-      if (isCheckout) { updateOrderCard(); checkoutForm?.querySelector('input[type="text"]')?.focus({preventScroll: true}); }
-      else goCheckout();
     });
     renderProducts();
   }
@@ -739,33 +749,131 @@
     if (checkoutForm) refreshForm(checkoutForm);
   }
 
-  async function openSelector(event, categoryId) {
+  function restoreSelectorViewport(context, focus = true) {
+    for (const {instance} of context.smoothers) {
+      try { instance.scrollTo?.(context.y, {immediate: true, force: true}); } catch (_) { /* A native responsive rebuild may destroy an old instance. */ }
+    }
+    window.scrollTo(context.x, context.y);
+    if (focus && context.focus?.isConnected) context.focus.focus({preventScroll: true});
+  }
+
+  function completeSelectorClose(context) {
+    if (context.locked) { window.flexbe_cli?.scroll?.unlock?.(); context.locked = false; }
+    restoreSelectorViewport(context, !context.continueToCheckout);
+    for (const {instance, stopped} of context.smoothers) if (!stopped) {
+      try { instance.start?.(); } catch (_) { /* Preserve the new native responsive instance instead. */ }
+    }
+    history.scrollRestoration = context.scrollRestoration;
+    if (selectorContext === context) selectorContext = null;
+    if (pendingSelectorContext === context) pendingSelectorContext = null;
+    if (context.continueToCheckout) {
+      if (isCheckout) { updateOrderCard(); checkoutForm?.querySelector('input[type="text"]')?.focus({preventScroll: true}); }
+      else goCheckout();
+    } else if (context.afterClose) context.afterClose();
+    else if (returnToCart) { returnToCart = false; openReview(null, true); }
+    else requestAnimationFrame(() => {
+      if (!selector?.open && !reviewDialog?.open) restoreSelectorViewport(context, false);
+    });
+  }
+
+  function closeSelectorContext() {
+    const context = selectorContext;
+    if (!context) return;
+    context.selection = {category: activeCategory, service: requestedService, variant: requestedVariant, search};
+    restoreSelectorViewport(context, !context.continueToCheckout);
+    if (!closingSelectorFromHistory && context.historyManaged && history.state?.[selectorHistoryKey] === context.token) {
+      pendingSelectorContext = context;
+      history.back();
+    } else completeSelectorClose(context);
+    closingSelectorFromHistory = false;
+  }
+
+  function beginSelectorContext(focus, existingToken) {
+    const smoothers = (window.flexbe_cli?.scroll?.scrollSmoothing?.instances || []).map(instance => ({instance, stopped: Boolean(instance.isStopped)}));
+    const token = existingToken || `${Date.now()}-${++selectorSequence}`;
+    const context = {token, x: window.scrollX, y: window.scrollY, focus, smoothers, scrollRestoration: history.scrollRestoration, locked: false, historyManaged: Boolean(existingToken)};
+    for (const {instance} of smoothers) instance.stop?.();
+    history.scrollRestoration = 'manual';
+    if (!existingToken) {
+      const state = history.state && typeof history.state === 'object' ? history.state : {};
+      try { history.pushState({...state, [selectorHistoryKey]: token}, '', location.href); context.historyManaged = true; }
+      catch (_) { /* A denied History API must not prevent ordering or closing. */ }
+      selectorContexts.clear();
+    }
+    selectorContexts.set(token, context);
+    return context;
+  }
+
+  window.addEventListener('popstate', event => {
+    if (pendingSelectorContext) { completeSelectorClose(pendingSelectorContext); return; }
+    const token = event.state?.[selectorHistoryKey];
+    if (selectorContext && token !== selectorContext.token) {
+      if (selector?.open) { closingSelectorFromHistory = true; selector.close(); }
+      else completeSelectorClose(selectorContext);
+    } else if (!selector?.open && token && selectorContexts.has(token)) {
+      const previous = selectorContexts.get(token);
+      const selected = previous.selection;
+      if (selected) { activeCategory = selected.category; requestedService = selected.service; requestedVariant = selected.variant; search = selected.search; }
+      openSelector(null, undefined, {historyToken: token, focus: previous.focus});
+    }
+  });
+
+  async function openSelector(event, categoryId, selection = {}) {
     event?.preventDefault();
-    returnFocus = document.activeElement;
-    returnToCart = Boolean(reviewDialog?.open);
-    if (returnToCart) { suppressReviewFocus = true; reviewDialog.close(); }
     if (!options) return;
-    const category = options.categories.find(category => String(category.id) === String(categoryId));
-    if (category) {
-      activeCategory = String(category.id);
-      requestedService = null;
-      requestedVariant = null;
-      search = '';
+    const focus = selection.focus || event?.currentTarget || document.activeElement;
+    if (pendingSelectorContext) {
+      pendingSelectorContext.afterClose = () => openSelector(null, categoryId, {...selection, focus});
+      return;
     }
-    if (!selector) buildSelector();
-    else if (category) {
-      selector.querySelector('[data-search]').value = '';
-      for (const button of selector.querySelectorAll('[data-category]')) {
-        button.setAttribute('aria-pressed', String(button.dataset.category === activeCategory));
+    if (selectorOpening) return;
+    selectorOpening = true;
+    try {
+      if (!selector?.open) selectorContext = beginSelectorContext(focus, selection.historyToken);
+      returnToCart = Boolean(reviewDialog?.open);
+      if (returnToCart) { suppressReviewFocus = true; reviewDialog.close(); }
+      if (returnToCart && !selection.service) { requestedService = null; requestedVariant = null; search = ''; }
+      const category = options.categories.find(category => String(category.id) === String(categoryId));
+      if (category) {
+        activeCategory = String(category.id);
+        requestedService = null;
+        requestedVariant = null;
+        search = '';
       }
-      renderProducts();
-    }
-    if (category) selector.querySelector('.dr-products').scrollTop = 0;
-    await window.flexbe_cli.events.trigger('ui_cart_close');
-    if (!selector.open) selector.showModal();
-    updateSummary();
-    selector.querySelector('[data-search]').focus();
-    if (category) selector.querySelector(`[data-category="${category.id}"]`)?.scrollIntoView({block: 'nearest', inline: 'nearest'});
+      if (selection.service) {
+        const product = options.products.find(product => String(product.id) === String(selection.service));
+        if (product) {
+          requestedService = product.id;
+          requestedVariant = product.variants.find(variant => String(variant.id) === String(selection.variant))?.id || null;
+          if (!category || !product.categories.includes(Number(activeCategory))) activeCategory = String(product.categories[0] || '');
+          search = '';
+        }
+      }
+      if (!selector) buildSelector();
+      else {
+        selector.querySelector('[data-search]').value = search;
+        for (const button of selector.querySelectorAll('[data-category]')) {
+          button.setAttribute('aria-pressed', String(button.dataset.category === activeCategory));
+        }
+        renderProducts();
+      }
+      if (category) selector.querySelector('.dr-products').scrollTop = 0;
+      await window.flexbe_cli.events.trigger('ui_cart_close');
+      if (!selectorContext) return; // Back/close may have won while the native close hook was pending.
+      if (selectorContext && !window.flexbe_cli?.scroll?.locked && window.flexbe_cli?.scroll?.lock) {
+        window.flexbe_cli.scroll.lock(); selectorContext.locked = true;
+      }
+      if (!selector.open) selector.showModal();
+      updateSummary();
+      selector.querySelector('[data-search]').focus({preventScroll: true});
+      if (category) selector.querySelector(`[data-category="${category.id}"]`)?.scrollIntoView({block: 'nearest', inline: 'nearest'});
+      if (selectorContext) restoreSelectorViewport(selectorContext, false);
+      if (entryStatus) entryStatus.hidden = true;
+    } catch (_) {
+      if (selector?.open) selector.close();
+      else if (selectorContext) closeSelectorContext();
+      showEntryStatus('Не удалось открыть выбор услуги. Попробуйте ещё раз.', true);
+    } finally { selectorOpening = false; }
   }
 
   function confirmation(response) {
@@ -863,15 +971,66 @@
     const variant = product?.variants.find(variant => String(variant.id) === String(variantId));
     if (!product || !variant || !cartStore()) return false;
     const id = `druzhba_${product.id}_${variant.id}_unit`;
-    const prior = items().find(item => item.id === id);
+    const before = offerCount(product.id, variant.id);
     const maximum = typeof variant.quantity === 'number' && variant.quantity >= 0 ? Math.min(100, variant.quantity) : 100;
-    if (Number(prior?.count || 0) >= maximum) return false;
+    if (before >= maximum) return false;
     // Same canonical item as the selector, independent of the page's lazy productsStore.
     cartStore().dispatch('addItem', {id, type: 'custom', count: 1, quantity: variant.quantity,
       title: product.name + (variant.name ? ' — ' + variant.name : ''), price: variant.price,
       serverProductId: product.id, serverVariantId: variant.id, druzhba_estimate: variant.reason,
       druzhba_dimensions: null, img: variant.image || product.image});
-    return true;
+    return offerCount(product.id, variant.id) > before;
+  }
+
+  function showEntryStatus(message, error = false) {
+    if (!entryStatus) {
+      entryStatus = document.createElement('div');
+      entryStatus.className = 'dr-entry-status';
+      entryStatus.setAttribute('role', 'status');
+      entryStatus.setAttribute('aria-live', 'polite');
+      entryStatus.setAttribute('aria-atomic', 'true');
+      entryStatus.innerHTML = '<span data-entry-message></span><button type="button" data-entry-cart>Корзина</button>';
+      entryStatus.querySelector('button').addEventListener('click', () => { entryStatus.hidden = true; openReview(); });
+      document.body.append(entryStatus);
+    }
+    entryStatus.querySelector('[data-entry-message]').textContent = message;
+    entryStatus.classList.toggle('is-error', error);
+    entryStatus.hidden = false;
+    clearTimeout(entryStatusTimer);
+    entryStatusTimer = setTimeout(() => { entryStatus.hidden = true; }, 6000);
+  }
+
+  function entrySelection(anchor) {
+    let params;
+    try { params = new URL(anchor.getAttribute('href') || '', location.href).searchParams; }
+    catch (_) { params = new URLSearchParams(); }
+    const productId = anchor.dataset.drProductId || params.get('service') || anchor.dataset.drService;
+    const product = options.products.find(product => String(product.id) === String(productId));
+    const variantId = anchor.dataset.drVariantId || params.get('variant');
+    const variant = product?.variants.find(variant => String(variant.id) === String(variantId));
+    const category = options.categories.find(category => String(category.id) === params.get('category') && (!product || product.categories.includes(category.id)));
+    return {product, variant, category: category?.id || product?.categories[0]};
+  }
+
+  function offerCount(productId, variantId) {
+    return visibleItems().filter(item => String(item.serverProductId || item.productId) === String(productId)
+      && String(item.serverVariantId || item.variantId) === String(variantId)).reduce((sum, item) => sum + Number(item.count), 0);
+  }
+
+  function addedEntryMessage(product) {
+    const list = visibleItems();
+    const count = list.reduce((sum, item) => sum + Number(item.count), 0);
+    const total = list.reduce((sum, item) => sum + Math.round(Number(item.price) * 100) * Number(item.count), 0) / 100;
+    return `Добавлено: ${product.name}. В корзине: ${count} · ${money.format(total)}`;
+  }
+
+  function notifyNativeOffer() {
+    const pending = pendingNativeOffer;
+    if (!pending) return;
+    if (Date.now() - pending.started > 4000) { pendingNativeOffer = null; return; }
+    if (offerCount(pending.product.id, pending.variant.id) <= pending.count) return;
+    pendingNativeOffer = null;
+    showEntryStatus(addedEntryMessage(pending.product));
   }
 
   function handleEntry(event) {
@@ -885,17 +1044,43 @@
     const productId = anchor.dataset.drProductId;
     const serviceLink = anchor.hasAttribute('data-dr-service');
     const cartEntry = isCartEntry(anchor);
-    if (!productId && !serviceLink && !cartEntry) return;
+    if (!productId && !serviceLink && !cartEntry) {
+      const product = anchor.dataset.action === 'cart' && options.products.find(product => String(product.id) === anchor.dataset.productId);
+      const variant = product?.variants.find(variant => String(variant.id) === anchor.dataset.variantId);
+      if (product && variant) {
+        if (product.carpet || variant.reason === 'weight') {
+          event.preventDefault(); event.stopImmediatePropagation();
+          openSelector(null, product.categories[0], {service: product.id, variant: variant.id, focus: component || anchor});
+        } else {
+          // Observe the one existing native insertion; never add a second item from this handler.
+          pendingNativeOffer = {product, variant, count: offerCount(product.id, variant.id), started: Date.now()};
+        }
+      }
+      return;
+    }
     event.preventDefault();
     event.stopImmediatePropagation();
-    if (serviceLink) { location.href = anchor.href; return; }
+    if (serviceLink) {
+      const selection = entrySelection(anchor);
+      openSelector(null, selection.category, {service: selection.product?.id, variant: selection.variant?.id, focus: component || anchor});
+      return;
+    }
     if (productId) {
-      addCatalogOffer(productId, anchor.dataset.drVariantId);
+      const selection = entrySelection(anchor);
+      if (!selection.product || !selection.variant) {
+        showEntryStatus('Уточните вариант услуги в каталоге.', true);
+        openSelector(null, selection.category, {service: selection.product?.id, focus: component || anchor});
+      } else if (selection.product.carpet || selection.variant.reason === 'weight') {
+        openSelector(null, selection.category, {service: selection.product.id, variant: selection.variant.id, focus: component || anchor});
+      } else if (addCatalogOffer(selection.product.id, selection.variant.id)) {
+        showEntryStatus(addedEntryMessage(selection.product));
+        updateCartLink();
+      } else showEntryStatus('Эта услуга сейчас недоступна для добавления.', true);
       return;
     }
     const homeCategory = pagePath === '/' && cartEntry
       ? homeServiceCategories[anchor.closest('.tab-content[data-tab-uid]')?.dataset.tabUid] : null;
-    if (homeCategory) { openSelector(null, homeCategory); return; }
+    if (homeCategory) { openSelector(null, homeCategory, {focus: component || anchor}); return; }
     openReview();
   }
 
@@ -1064,7 +1249,7 @@
       requestAnimationFrame(() => document.getElementById('catalog')?.scrollIntoView({block: 'start'}));
     }
     try {
-      const response = await fetch(base + '/_s/druzhba-catalog.json?v=b02eec8064e3', {credentials: 'same-origin'});
+      const response = await fetch(base + '/_s/druzhba-catalog.json?v=d7ebde7c82be', {credentials: 'same-origin'});
       if (!response.ok) throw new Error('catalog');
       options = await response.json();
       const parts = new Intl.DateTimeFormat('en-CA', {timeZone: 'Asia/Yekaterinburg', year: 'numeric', month: '2-digit', day: '2-digit'}).formatToParts(new Date());
@@ -1092,6 +1277,7 @@
         restoreCartImages();
         if (checkoutForm) refreshForm(checkoutForm);
         updateSummary();
+        notifyNativeOffer();
         setTimeout(updateReview, 0);
       });
       window.flexbe_cli.events.on('cart_opened.druzhba-checkout', () => document.querySelectorAll('form[data-cart]').forEach(form => {
