@@ -1,0 +1,249 @@
+/* Presentation adapter. Native blocks, controls, IDs and event boundaries stay in place. */
+(() => {
+  'use strict';
+  const base = '/druzhba-airo-redesign';
+  const start = () => {
+    document.body.classList.add('airo-theme');
+    // Keep the native body zoom for the catalog, and compensate text/targets only in our shell.
+    const syncScale = () => {
+      const nativeZoom = Number.parseFloat(getComputedStyle(document.body).zoom) || 1;
+      const factor = String(1 / nativeZoom);
+      if (document.body.style.getPropertyValue('--airo-font-scale') !== factor)
+        document.body.style.setProperty('--airo-font-scale', factor);
+    };
+    syncScale();
+    window.addEventListener('resize', syncScale, {passive:true});
+    window.addEventListener('resized', syncScale, {passive:true});
+    new MutationObserver(syncScale).observe(document.documentElement, {attributes:true,attributeFilter:['style','class']});
+    new MutationObserver(syncScale).observe(document.body, {attributes:true,attributeFilter:['style','class']});
+    const main = document.querySelector('.container-list');
+    if (!main) return;
+    let pageCatalog = [];
+    const localPath = location.pathname.slice(base.length).replace(/index\.html$/, '').replace(/\/$/, '') || '/';
+    const anchor = name => document.getElementById(name) || [...document.querySelectorAll('a[name]')].find(el => el.getAttribute('name') === name);
+    const targetFor = name => {
+      if (anchor(name)) return {hash:name, element:anchor(name)};
+      if (name === 'price' || name === 'catalog') {
+        const ownPrice = [...document.querySelectorAll('a[name]')].find(el => /^price(?:-|$)/.test(el.getAttribute('name')));
+        if (ownPrice) return {hash:ownPrice.getAttribute('name'), element:ownPrice};
+        const catalog = document.querySelector('.dr-catalog-shell');
+        if (catalog) { if (!catalog.id) catalog.id='catalog'; return {hash:catalog.id, element:catalog}; }
+      }
+      return null;
+    };
+    const anchorFallback = {price:'catalog', catalog:'catalog', reviews:'reviews', delivery:'delivery', map:'map'};
+    const normalizeLinks = () => {
+      for (const link of main.querySelectorAll('a[href]')) {
+        const raw=link.getAttribute('href');
+        if (!raw || /^(?:tel:|mailto:|javascript:)/i.test(raw)) continue;
+        let url;try {url=new URL(raw,location.href);}catch {continue;}
+        if (['xn--80aaclkjaqq8bhmrs6a.xn--p1ai','химчисткадружба.рф'].includes(url.hostname)) {
+          link.setAttribute('href',base+url.pathname+url.search+url.hash);url=new URL(link.getAttribute('href'),location.href);
+        }
+        const name=url.hash.slice(1), path=url.pathname.slice(base.length).replace(/index\.html$/,'').replace(/\/$/,'') || '/';
+        if (url.origin!==location.origin || path!==localPath || !anchorFallback[name]) continue;
+        const target=targetFor(name);
+        const href=target ? '#'+target.hash : '/druzhba-airo-redesign/#'+anchorFallback[name];
+        if (raw!==href) link.setAttribute('href',href);
+      }
+    };
+    let initialAnchorHandled=false;
+    let pendingAnchorName=anchorFallback[location.hash.slice(1)] ? location.hash.slice(1) : null;
+    let stableAnchorName=null, anchorUserMoved=false, anchorDeadline=performance.now()+10000, anchorFrame=0;
+    for(const event of ['wheel','touchstart','pointerdown','keydown'])window.addEventListener(event,()=>{anchorUserMoved=true;},{passive:true});
+    const settleAnchor = () => {
+      if(!stableAnchorName || anchorUserMoved || performance.now()>anchorDeadline || anchorFrame)return;
+      anchorFrame=requestAnimationFrame(()=>{anchorFrame=0;const target=anchor(stableAnchorName);if(!target)return;
+        if(location.hash!=='#'+stableAnchorName)history.replaceState(history.state,'',location.pathname+location.search+'#'+stableAnchorName);
+        target.scrollIntoView({block:'start'});
+      });
+    };
+    new ResizeObserver(settleAnchor).observe(main);
+    const restoreInitialAnchor = () => {
+      const name=pendingAnchorName || location.hash.slice(1);
+      if (initialAnchorHandled || !anchorFallback[name] || !window.flexbe_cli?.isInited) return;
+      if (['/','/order','/techno_order'].includes(localPath) && ['price','catalog'].includes(name) && !document.querySelector('.dr-catalog-shell')) return;
+      const target=targetFor(name);initialAnchorHandled=true;
+      if(target){stableAnchorName=target.hash;settleAnchor();}
+      else if(localPath!=='/')location.replace('/druzhba-airo-redesign/#'+anchorFallback[name]);
+    };
+    const installReviews = (block,frame) => {
+      block.classList.add('airo-reviews-section');
+      if(!anchor('reviews'))block.id='reviews';
+      const item=frame.closest('.element-item'),holder=frame.parentElement;
+      if(!item || item.classList.contains('airo-review-widget-item'))return;
+      item.classList.add('airo-review-widget-item');holder.classList.add('airo-review-frame-holder');
+      const stars=document.createElement('div');stars.className='airo-review-stars';stars.setAttribute('aria-hidden','true');
+      for(let i=0;i<5;i++){const star=document.createElement('span');star.textContent='★';stars.append(star);}
+      holder.before(stars);
+      // Keep the real provider widget. A missing/unloaded frame contributes no empty reserved space;
+      // the original direct Yandex reviews button remains available in either state.
+      let loaded=false, observedDocument=null, contentObserver=null;
+      const documentHasContent=doc=>{
+        if(!doc?.body)return false;
+        const copy=doc.body.cloneNode(true);copy.querySelectorAll('script,style,link,meta').forEach(el=>el.remove());
+        return Boolean(copy.textContent.trim() || copy.querySelector('img,picture,video,canvas,svg,iframe,article'));
+      };
+      const sync=()=>{
+        const src=frame.getAttribute('src')||'';let doc=null;
+        try{doc=frame.contentDocument;}catch{/* Provider frame may be cross-origin. */}
+        if(doc?.documentElement && doc!==observedDocument){
+          contentObserver?.disconnect();observedDocument=doc;contentObserver=new MutationObserver(sync);
+          contentObserver.observe(doc.documentElement,{childList:true,subtree:true,characterData:true});
+        }
+        const srcdoc=frame.getAttribute('srcdoc');
+        const inlineContent=documentHasContent(doc) || Boolean(srcdoc && documentHasContent(new DOMParser().parseFromString(srcdoc,'text/html')));
+        item.classList.toggle('airo-review-has-widget',inlineContent || (loaded && src!=='' && src!=='about:blank'));
+      };
+      frame.addEventListener('load',()=>{loaded=true;sync();});frame.addEventListener('error',()=>{loaded=false;sync();});
+      new MutationObserver(()=>{loaded=false;sync();}).observe(frame,{attributes:true,attributeFilter:['src','srcdoc']});sync();
+    };
+    const installPageLinks = () => {
+      if(!pageCatalog.length)return;
+      const details=[...document.querySelectorAll('.airo-navigation details')].find(el=>el.querySelector(':scope > summary')?.textContent.trim()==='Верхняя одежда');
+      const list=details?.querySelector(':scope > ul');
+      if(list)for(const page of pageCatalog.filter(page=>page.path.startsWith('/outerwear/'))){
+        if([...list.querySelectorAll('a[href]')].some(a=>new URL(a.href).pathname===base+page.path))continue;
+        const li=document.createElement('li'),a=document.createElement('a');a.href=base+page.path;a.textContent=page.label;li.append(a);list.append(li);
+      }
+      for(const footer of main.querySelectorAll('.airo-footer')){
+        if(footer.querySelector('.airo-all-pages'))continue;
+        const group=document.createElement('details');group.className='airo-all-pages';
+        const summary=document.createElement('summary');summary.textContent='Страницы химчистки';const ul=document.createElement('ul');
+        for(const page of pageCatalog.filter(page=>page.path!=='/checkout/')){const li=document.createElement('li'),a=document.createElement('a');a.href=base+page.path;a.textContent=page.label;li.append(a);ul.append(li);}
+        group.append(summary,ul);footer.append(group);
+        for(const menu of footer.querySelectorAll('.component-menu'))if(menu.textContent.trim().startsWith('Страницы химчистки'))menu.closest('.element-item')?.classList.add('airo-native-pages-menu');
+      }
+    };
+
+    const normalizeHero = block => {
+      if(block.dataset.airoHeroFlow)return;
+      block.dataset.airoHeroFlow='true';
+      for(const box of block.querySelectorAll('.elements-list--container')){
+        const icons=[...box.children].filter(item=>item.matches('.element-item') && item.querySelector('.component-icon') && !item.querySelector('.element-text'));
+        const texts=[...box.children].filter(item=>item.matches('.element-item') && item.querySelector('.element-text'));
+        if(!icons.length || !texts.length || box.querySelector(':scope>.airo-hero-icon-slot'))continue;
+        box.classList.add('airo-hero-free-badge');
+        const slot=document.createElement('div');slot.className='airo-hero-icon-slot';
+        for(const item of icons)slot.append(item);
+        box.insertBefore(slot,box.firstChild);
+        const copy=document.createElement('div');copy.className='airo-hero-badge-copy';
+        for(const item of texts){
+          // Keep the existing copy/link nodes, without native absolute autoheight wrappers.
+          for(const text of [...item.querySelectorAll('.element-text')])copy.append(text);
+          item.remove();
+        }
+        slot.after(copy);
+      }
+      const media=[...block.querySelectorAll('.element-item--free[data-e-id="media01"]')].filter(item=>item.querySelector('.component-image') && !item.querySelector('.element-text,.component-button'));
+      const art=block.querySelector('.airo-garments');if(art)media.push(art);
+      if(media.length){
+        const slot=document.createElement('div');slot.className='airo-hero-media';
+        for(const item of media){item.classList.add('airo-hero-media-item');slot.append(item);}
+        for(const item of block.querySelectorAll('.element-item--free[data-e-id="figure"]')){item.classList.add('airo-hero-decoration');item.setAttribute('aria-hidden','true');slot.prepend(item);}
+        block.append(slot);block.classList.add('airo-hero-has-media');
+        for(const area of block.querySelectorAll('.free-area'))if(!area.querySelector('.element-text,.component-button,.component-image'))area.classList.add('airo-empty-media-area');
+      }
+      for(const badge of block.querySelectorAll('.element-content.flow-row'))if(badge.querySelector('.component-icon') && badge.querySelector('.element-text-wrap'))badge.classList.add('airo-hero-badge');
+    };
+    const annotate = () => {
+    const blocks = [...main.querySelectorAll('[data-b-id="BUNDLE"], [data-b-id="FOOTER"]')];
+    for (const block of blocks) {
+      if (block.querySelector('.custom-category-filter') || block.classList.contains('dr-catalog-shell')) continue;
+      block.classList.add('airo-section');
+      if (block.matches('footer')) block.classList.add('airo-footer');
+      if (block.querySelector('h1')) block.classList.add('airo-hero');
+      if (block.querySelector('.flexbe-cards')) block.classList.add('airo-cards-section');
+      if (block.querySelector('[data-component="form"]')) block.classList.add('airo-form-section');
+      if (block.querySelector('[data-component="map"]')) block.classList.add('airo-map-section');
+      const cards=[...block.querySelectorAll('.flexbe-card')];
+      for (const item of cards) item.classList.add('airo-card');
+      const heading=[...block.querySelectorAll('h2,.container-section-title,.text-style-title')].map(el=>el.textContent).join(' ');
+      const textCards=cards.length===4 && cards.every(card=>!card.querySelector('.component-image,.component-icon,.spoiler-list,.component-map,.component-button'));
+      if(cards.length && (/почему.*выбира|преимущества/i.test(heading) || textCards))block.classList.add('airo-benefits');
+      if(block.querySelector('.spoiler-list[data-type="price"],.dr-price-button') || (cards.length && /цены|услуги и цены/i.test(heading)))block.classList.add('airo-price-section');
+      if(localPath==='/himchistka-mebeli' && block.classList.contains('airo-price-section'))block.classList.add('airo-furniture-prices');
+      if(localPath==='/footwear' && block.classList.contains('airo-price-section'))block.classList.add('airo-footwear-prices');
+      if(block.querySelector('.multi-calc'))block.classList.add('airo-calculator-section');
+      if(/как проходит.*(?:чистка|стирка) ковра/i.test(heading)){
+        for(const item of [...block.querySelectorAll('.element-item--free[data-e-id="button01"]')]){
+          if(!item.querySelector('.component-button'))continue;
+          const area=block.querySelector(':scope>.main-area');if(!area)continue;
+          let footer=area.querySelector(':scope>.airo-section-actions');
+          if(!footer){footer=document.createElement('div');footer.className='airo-section-actions';area.append(footer);}
+          item.classList.remove('element-item--free','element-item--explicit-sizing');item.classList.add('element-item--static','airo-flow-action');
+          const content=item.querySelector(':scope>.element-content');
+          content?.classList.remove('element-content--free','element-content--explicit-sizing');
+          content?.classList.add('element-content--static');footer.append(item);
+        }
+      }
+      if(block.dataset.id==='881794073')block.classList.add('airo-brand-banner');
+      if(block.classList.contains('airo-hero'))normalizeHero(block);
+      if(cards.length===4 && cards.every(card=>card.querySelector('.component-icon') && !card.querySelector('.component-image')))block.classList.add('airo-icon-grid');
+      if(block.dataset.id==='512997490'){
+        block.classList.add('airo-icon-grid','airo-icon-zones');
+        for(const zone of block.querySelectorAll('.content-zone[data-component="backgroundElement"]'))zone.classList.add('airo-icon-cell');
+      }
+      const reviewFrame=block.querySelector('#myReviews__block-widget');if(reviewFrame)installReviews(block,reviewFrame);
+    }
+    };
+    annotate();
+    if (localPath === '/') {
+      const hero=main.querySelector('.airo-hero');
+      const heading=hero?.querySelector('h1');
+      if(heading) {
+        const first=[...heading.childNodes].find(node=>node.nodeType===Node.TEXT_NODE && node.textContent.includes('Бережная химчистка'));
+        if(first){const span=document.createElement('span');span.className='airo-hero-accent';span.textContent=first.textContent;first.replaceWith(span);}
+      }
+      if(hero && !hero.querySelector('.airo-garments')) {
+        hero.classList.add('airo-home-hero');
+        const art=document.createElement('div');art.className='airo-garments';art.setAttribute('aria-hidden','true');
+        art.innerHTML='<img src="/druzhba-airo-redesign/img/52307435.webp" alt="" width="360" height="500"><img src="/druzhba-airo-redesign/img/52309897.webp" alt="" width="300" height="360">';hero.append(art);delete hero.dataset.airoHeroFlow;normalizeHero(hero);
+      }
+    }
+    const nativeHeader = main.querySelector('[data-b-id="HEADER"]') || main.querySelector('.header-area');
+    if (nativeHeader && !document.querySelector('.airo-header')) {
+      const header = document.createElement('header');
+      header.className = 'airo-header';
+      const logo = nativeHeader.querySelector('.component-logo img');
+      const logoPath = logo?.getAttribute('data-lazy-src')?.replace('%optimalWidth%', '252') || '/druzhba-airo-redesign/img/53934751.png';
+      const phone = nativeHeader.querySelector('a[href^="tel:"]');
+      const phoneHref = phone?.getAttribute('href') || '';
+      const phoneLabel = phone?.textContent.trim() || phone?.closest('.element-content')?.querySelector('.element-text')?.textContent.trim() || phoneHref.replace('tel:', '');
+      header.innerHTML = `<a class="airo-logo" href="/druzhba-airo-redesign/" aria-label="Химчистка Дружба — главная"><img src="${logoPath}" alt="Дружба" width="160" height="49"></a><div class="airo-header-right"><span class="airo-city">Екатеринбург</span><a class="airo-phone" href="${phoneHref}">${phoneLabel}</a><button class="airo-menu-toggle" aria-expanded="false" aria-controls="airo-navigation" aria-label="Открыть меню"><span></span><span></span></button></div>`;
+      const nav = document.createElement('nav');nav.id = 'airo-navigation';nav.className = 'airo-navigation';nav.setAttribute('aria-label','Основная навигация');
+      const sourceNav = nativeHeader.querySelector('.component-menu-list--root');
+      if (sourceNav) {
+        const list=sourceNav.cloneNode(true);
+        for (const el of [list,...list.querySelectorAll('*')]) {el.removeAttribute('class');el.removeAttribute('style');}
+        list.querySelectorAll('svg').forEach(el=>el.remove());
+        for (const folder of list.querySelectorAll('li')) {
+          const nested = [...folder.children].find(el=>el.tagName==='UL');
+          const a = [...folder.children].find(el=>el.tagName==='A');
+          if(nested && a && !a.hasAttribute('href')) {
+            const details=document.createElement('details'),summary=document.createElement('summary');
+            summary.textContent=a.textContent.trim();details.append(summary,nested);a.replaceWith(details);
+          }
+        }
+        nav.append(list);
+      }
+      header.append(nav);main.prepend(header);nativeHeader.classList.add('airo-native-header');
+      const toggle=header.querySelector('.airo-menu-toggle');
+      const close=()=>{header.classList.remove('is-menu-open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Открыть меню');};
+      toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';header.classList.toggle('is-menu-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Закрыть меню':'Открыть меню');});
+      header.addEventListener('keydown',event=>{if(event.key==='Escape'){close();toggle.focus();}});
+      nav.addEventListener('click',event=>{if(event.target.closest('a[href]'))close();});
+      document.addEventListener('click',event=>{if(!header.contains(event.target))close();});
+    }
+    // Catalog hydration may move the native PRODUCTS block into its filter shell.
+    const protect=()=>{for(const header of main.querySelectorAll('[data-b-id="HEADER"],.header-area'))header.classList.add('airo-native-header');annotate();document.querySelectorAll('.dr-catalog-shell').forEach(el=>el.classList.remove('airo-section','airo-cards-section'));installPageLinks();normalizeLinks();restoreInitialAnchor();};
+    protect();new MutationObserver(protect).observe(main,{childList:true,subtree:true});
+    const version=new URL(document.currentScript?.src || location.href).searchParams.get('v') || '';
+    fetch('/druzhba-airo-redesign/_s/druzhba-pages.json?v='+encodeURIComponent(version),{cache:'no-store'}).then(response=>response.ok?response.json():[]).then(pages=>{pageCatalog=pages;protect();}).catch(()=>{});
+    window.addEventListener('hashchange',()=>{
+      const name=location.hash.slice(1);
+      if(anchorFallback[name]){pendingAnchorName=name;initialAnchorHandled=false;anchorUserMoved=false;anchorDeadline=performance.now()+10000;restoreInitialAnchor();}
+    });
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();

@@ -1,0 +1,359 @@
+@font-face{font-family:'Golos Text';src:url('/druzhba-airo-redesign/assets/fonts/golos-text.ttf') format('truetype');font-style:normal;font-weight:400 900;font-display:swap}
+html[data-page-id="880114"] .dr-catalog-shell .flexbe-products:not([data-item-list-id="1005641"]) .zone-products__options .zone-products-option{min-width:calc(100% - 10px);margin-left:5px;margin-right:5px}
+html[data-page-id="880114"] .dr-catalog-shell .flexbe-products:not([data-item-list-id="1005641"]) .zone-products__options .option-name-item{margin-right:auto}
+body.airo-theme{--airo-text:#2b2b2b;--airo-muted:#647078;--airo-primary:#1f6f7a;--airo-surface:#f7fbfc;background:#fff;color:var(--airo-text)}
+/* Theme only the surrounding native content. The catalog/cart/checkout islands keep their own typography and controls. */
+body.airo-theme .airo-native-header{display:none!important}
+body.airo-theme .airo-header{position:relative;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:24px;box-sizing:border-box;width:calc(100% - 48px);max-width:1168px;margin:0 auto;padding:28px 0;font-family:'Golos Text',Arial,sans-serif;color:#2b2b2b;zoom:1!important}
+.airo-header a{color:inherit;text-decoration:none}.airo-logo{display:flex;flex:0 0 auto;align-items:center}.airo-logo img{display:block;object-fit:contain;width:160px;height:49px}.airo-header-right{display:flex;align-items:center;gap:24px;margin-left:auto}.airo-city{font-size:14px;white-space:nowrap}.airo-phone{font-size:17px;font-weight:600;white-space:nowrap}.airo-menu-toggle{width:48px;height:48px;border:0;background:#fff;border-radius:16px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;cursor:pointer}.airo-menu-toggle span{display:block;width:22px;height:2px;background:#191919}.airo-menu-toggle:focus-visible,.airo-header a:focus-visible,.airo-navigation summary:focus-visible{outline:3px solid #1f6f7a;outline-offset:4px}.airo-navigation{position:absolute;right:0;top:90px;width:min(560px,100%);display:none;background:#fff;border-radius:24px;padding:24px;box-shadow:0 12px 40px #1919191a;box-sizing:border-box}.is-menu-open .airo-navigation{display:block}.airo-navigation ul{list-style:none;margin:0;padding:0}.airo-navigation>ul{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}.airo-navigation ul ul{margin:12px 0 0 12px}.airo-navigation li{margin-bottom:12px}.airo-navigation li:last-child{margin-bottom:0}.airo-navigation a,.airo-navigation summary{font-size:16px;line-height:1.5;cursor:pointer}.airo-navigation a:hover{color:#1f6f7a}.airo-navigation summary{font-weight:600}
+body.airo-theme .airo-section{font-family:'Golos Text',Arial,sans-serif!important;color:#2b2b2b!important;--currentColor:#2b2b2b!important;--currentContrast:#191919!important;--darkText:#2b2b2b!important;--darkColor:#2b2b2b!important;--containerWidth:1168px!important;--containerGutter:0px!important;--indent-top:0px!important;--indent-bottom:0px!important;--componentBgColor:transparent!important;--componentBgOpacity:0!important;--zoom:1!important;box-sizing:border-box;width:calc(100% - 48px)!important;max-width:1400px!important;margin:0 auto 64px!important;padding:56px max(32px,calc((100% - 1168px)/2))!important;border-radius:32px!important;background:#f7fbfc!important;overflow:clip}
+body.airo-theme .airo-section>.component-bg{display:none!important}
+body.airo-theme .airo-section>.main-area{width:100%!important;max-width:1168px!important;margin:auto!important;min-height:0!important;zoom:1!important}
+body.airo-theme .airo-section .main-area_spacer{display:none!important}
+body.airo-theme .airo-section .container,body.airo-theme .airo-section .grid-zone,body.airo-theme .airo-section .cards-zone{width:100%!important;max-width:100%!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box;zoom:1!important}
+body.airo-theme .airo-section .element-text,body.airo-theme .airo-section .apply-text-style{font-family:'Golos Text',Arial,sans-serif!important;letter-spacing:normal!important;--fontFamily:'Golos Text',Arial,sans-serif!important;color:inherit}
+body.airo-theme .airo-section .element-text{font-size:16px!important;line-height:1.5!important;font-weight:400!important}
+body.airo-theme .airo-section .element-text p{margin-top:0;margin-bottom:.7em}body.airo-theme .airo-section .element-text p:last-child{margin-bottom:0}
+body.airo-theme .airo-section h1.element-text{font-size:60px!important;line-height:1.067!important;letter-spacing:-2px!important;font-weight:600!important;max-width:940px;text-align:left!important}
+body.airo-theme .airo-section h2.element-text,body.airo-theme .airo-section .text-style-title{font-size:44px!important;line-height:1.12!important;letter-spacing:-1.3px!important;font-weight:600!important}
+body.airo-theme .airo-section h3.element-text,body.airo-theme .airo-section .text-style-card-title{font-size:23px!important;line-height:1.25!important;font-weight:500!important}
+body.airo-theme .airo-section .container-section-title{margin-bottom:36px!important}
+body.airo-theme .airo-section .element-content{--textColor:#2b2b2b;--fontFamily:'Golos Text',Arial,sans-serif}
+body.airo-theme .airo-section .element-text a:not(.dr-primary){color:#1f6f7a!important}
+body.airo-theme .airo-section .component-button{min-height:56px!important;height:auto!important;min-width:0!important;max-width:100%!important;border:0!important;border-radius:16px!important;background:#1f6f7a!important;color:white!important;padding:16px 26px!important;--buttonColor:#1f6f7a!important;--buttonContrast:#fff!important;--buttonHeight:56px!important;--buttonTopLeftRadius:16px!important;--buttonTopRightRadius:16px!important;--buttonBottomLeftRadius:16px!important;--buttonBottomRightRadius:16px!important}
+body.airo-theme .airo-section .component-button .bg-fill,body.airo-theme .airo-section .component-button .bg-border,body.airo-theme .airo-section .component-button .bg-fill-hover{display:none!important}
+body.airo-theme .airo-section .component-button .btn-text{font-family:'Golos Text',Arial,sans-serif!important;font-size:17px!important;line-height:1.4!important;font-weight:500!important;color:inherit!important}
+body.airo-theme .airo-section .component-button:hover{background:#46828a!important}
+body.airo-theme .airo-section .button-2 .component-button{background:#edf5f6!important;color:#1f6f7a!important}
+body.airo-theme .airo-section .buttons-holder{gap:12px!important}
+body.airo-theme .airo-section .flexbe-cards{gap:20px!important;width:100%!important;margin:0!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+body.airo-theme .airo-section .flexbe-cards.cards-2{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+body.airo-theme .airo-section .flexbe-cards.cards-4{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+body.airo-theme .airo-section .flexbe-cards-container{width:100%!important;max-width:100%!important;margin:0!important;flex-basis:100%!important}
+body.airo-theme .airo-section .airo-card{width:100%!important;max-width:none!important;flex-basis:auto!important;margin:0!important;padding:28px!important;border-radius:24px!important;background:#fff!important;box-sizing:border-box;min-width:0;--zonePadding:0px!important;--componentBgColor:transparent!important}
+body.airo-theme .airo-section .airo-card>.bg-fill{display:none!important}
+body.airo-theme .airo-section .airo-card .elements-list{padding:0!important;gap:12px!important}
+body.airo-theme .airo-section .airo-card .element-text-wrap{padding:0!important}
+body.airo-theme .airo-section .airo-card .component-icon{color:#1f6f7a!important;--iconColor:#1f6f7a!important}
+body.airo-theme .airo-section .component-image{border-radius:24px!important;overflow:hidden}
+body.airo-theme .airo-section .component-image img{object-fit:cover}
+body.airo-theme .airo-section .element-content.flow-row{gap:16px!important}
+body.airo-theme .airo-section .form-field input,body.airo-theme .airo-section .form-field textarea{border-radius:14px!important;border:1px solid #d9dce2!important;background:#fff!important;min-height:54px!important;font:16px/24px 'Golos Text',Arial,sans-serif!important;color:#2b2b2b!important}
+body.airo-theme .airo-section .component-tabs .tab,body.airo-theme .airo-section .tab{border-radius:14px!important}
+body.airo-theme .airo-hero{background:#f7fbfc!important;padding-top:56px!important;padding-bottom:56px!important;min-height:450px;position:relative}
+body.airo-theme .airo-hero h1{color:#2b2b2b!important}
+body.airo-theme .airo-hero .text-style-subtitle{font-size:21px!important;line-height:1.45!important;font-weight:400!important;letter-spacing:0!important;text-align:left!important;max-width:650px}
+body.airo-theme .airo-hero .elements-list{align-items:flex-start!important;text-align:left!important;gap:22px!important}
+body.airo-theme .airo-hero .element-item{margin-top:0!important;margin-bottom:0!important}
+body.airo-theme .airo-hero .element-content{padding:0!important}
+body.airo-theme .airo-hero .element-text [style*="font-weight"]{font-weight:400!important}
+body.airo-theme .airo-hero .buttons-holder{margin-top:10px!important}
+body.airo-theme .airo-footer{background:#191919!important;color:#fff!important;--currentColor:#fff!important;--darkText:#fff!important;--textColor:#fff!important;margin-bottom:0!important;border-radius:32px 32px 0 0!important}
+body.airo-theme .airo-footer:nth-of-type(n){background:#191919!important}
+body.airo-theme .airo-footer .element-text,body.airo-theme .airo-footer .element-text a{color:#fff!important}
+body.airo-theme .airo-footer .component-bg{opacity:.08!important}
+@media(min-width:1100px){.airo-header .airo-navigation{display:block;position:static;box-shadow:none;padding:0;background:none;width:auto;order:1;margin-left:22px}.airo-header .airo-header-right{order:2}.airo-header .airo-navigation>ul{display:flex;gap:20px}.airo-header .airo-navigation>ul>li{margin:0}.airo-header .airo-navigation>ul>li>a,.airo-header .airo-navigation>ul>li>details>summary{font-size:14px;white-space:nowrap}.airo-header .airo-navigation>ul>li:nth-child(n+5){display:none}.airo-header .airo-navigation details>ul{position:absolute;z-index:90;background:#fff;box-shadow:0 10px 30px #1919191a;padding:24px;border-radius:20px;max-height:70vh;overflow:auto}.airo-header .airo-menu-toggle{display:none}.airo-header .airo-city{display:none}.airo-header .airo-phone{font-size:15px}.airo-header .airo-logo img{width:145px}}
+@media(max-width:767px){
+ body.airo-theme .airo-header{width:calc(100% - 48px);padding:20px 0;gap:12px;min-height:84px}.airo-logo img{width:121px;height:37px}.airo-header-right{gap:10px}.airo-city{font-size:12px;padding:11px 10px;background:#fff;border-radius:20px}.airo-phone{display:none}.airo-menu-toggle{width:32px;height:40px;background:transparent}.airo-navigation{top:76px;width:calc(100vw - 48px);max-height:calc(100dvh - 100px);overflow:auto}.airo-navigation>ul{grid-template-columns:1fr;gap:16px}
+ body.airo-theme .airo-section{width:calc(100% - 24px)!important;padding:32px 20px!important;border-radius:20px!important;margin-bottom:40px!important;--containerWidth:100%!important;--containerGutter:0px!important}
+ body.airo-theme .airo-section .container-section-title{margin-bottom:24px!important}
+ body.airo-theme .airo-section h1.element-text{font-size:32px!important;line-height:1.125!important;letter-spacing:-.7px!important;font-weight:600!important}
+ body.airo-theme .airo-section h2.element-text,body.airo-theme .airo-section .text-style-title{font-size:30px!important;line-height:1.13!important;letter-spacing:-.7px!important}
+ body.airo-theme .airo-section h3.element-text{font-size:21px!important}
+ body.airo-theme .airo-hero{width:calc(100% - 8px)!important;margin-top:-84px!important;padding:100px 20px 32px!important;min-height:500px}
+ body.airo-theme .airo-hero .text-style-subtitle{font-size:17px!important;line-height:1.45!important;letter-spacing:0!important}
+ body.airo-theme .airo-hero .elements-list{gap:22px!important;align-items:stretch!important}
+ body.airo-theme .airo-hero .element-item{max-width:100%!important;width:100%!important;flex-basis:auto!important}
+ body.airo-theme .airo-hero .buttons-holder{display:flex!important;flex-direction:column!important;width:100%!important;margin-top:6px!important;gap:8px!important}
+ body.airo-theme .airo-hero .button-wrapper{width:100%!important;margin:0!important;max-width:100%!important}
+ body.airo-theme .airo-section .component-button{width:100%!important;min-height:56px!important;padding:16px 20px!important}
+ body.airo-theme .airo-hero [data-e-id="image01"]{order:10}
+ body.airo-theme .airo-section .flexbe-cards,body.airo-theme .airo-section .flexbe-cards.cards-2,body.airo-theme .airo-section .flexbe-cards.cards-4{grid-template-columns:1fr!important;gap:12px!important}
+ body.airo-theme .airo-section .airo-card{padding:24px!important;border-radius:20px!important}
+ body.airo-theme .airo-section .component-image{border-radius:20px!important}
+ body.airo-theme .airo-section .layout-type-column{gap:18px!important}
+ body.airo-theme .airo-section .layout-type-column>.content-zone{max-width:100%!important;width:100%!important;flex-basis:100%!important}
+ body.airo-theme .airo-footer{margin-bottom:0!important;padding:32px 20px!important}
+}
+@media(prefers-reduced-motion:reduce){.airo-theme .airo-section *{animation:none!important;transition:none!important}}
+/* Native cart CSS also themes legacy content globally. Local tokens confine the new brand to these sections. */
+html body.airo-theme .airo-section{--dr-font:'Golos Text',Arial,sans-serif;--dr-primary:#1f6f7a;--dr-hover:#46828a;--dr-text:#2b2b2b;--dr-muted:#647078}
+html body.airo-theme .widget-mobile_menu{display:none!important}
+html body.airo-theme .container-list.provide-panel-safe-area{padding-top:0!important}
+html body.airo-theme .airo-section.wait-animation .transition-target,html body.airo-theme .airo-section.wait-animation:not(.was-view)>.main-area,html body.airo-theme .airo-section.wait-animation:not(.was-view)>.main-area>*,html body.airo-theme .airo-section.wait-animation:not(.was-view)>.main-area>.container>*{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+html body.airo-theme .airo-section .element-text,html body.airo-theme .airo-section .apply-text-style{font-family:'Golos Text',Arial,sans-serif!important}
+html body.airo-theme .airo-hero h2.element-text.text-style-subtitle{font:400 21px/1.45 'Golos Text',Arial,sans-serif!important;letter-spacing:0!important}
+html body.airo-theme .airo-hero .element-item{padding-top:0!important;padding-bottom:0!important}
+html body.airo-theme .airo-hero .element-item:has(.element-content:empty){display:none!important}
+html body.airo-theme .airo-section .button-1 .component-button,html body.airo-theme .airo-section .form-submit .component-button{background-color:#1f6f7a!important}
+html body.airo-theme .airo-section .button-1 .component-button:hover,html body.airo-theme .airo-section .form-submit .component-button:hover{background-color:#46828a!important}
+@media(max-width:767px){html body.airo-theme .airo-hero h2.element-text.text-style-subtitle{font:400 17px/1.45 'Golos Text',Arial,sans-serif!important}html body.airo-theme .airo-hero{min-height:500px!important;padding-top:100px!important}html body.airo-theme .airo-hero .elements-list{gap:22px!important}}
+html body.airo-theme .airo-section.wait-animation:not(.was-view)>*:not(.component-bg){opacity:1!important}
+html body.airo-theme .airo-section{padding-left:clamp(32px,calc((100vw - 1216px)/2),116px)!important;padding-right:clamp(32px,calc((100vw - 1216px)/2),116px)!important}
+html body.airo-theme .airo-section .dr-price-button{background:#1f6f7a!important;border-radius:16px!important;font-family:'Golos Text',Arial,sans-serif!important;min-height:56px!important}
+html body.airo-theme .airo-section .dr-price-button:hover{background:#46828a!important}
+@media(min-width:1100px){.airo-header .airo-navigation>ul>li:nth-child(n+5){display:list-item}.airo-header .airo-navigation>ul{gap:16px}}
+@media(max-width:767px){html body.airo-theme .airo-section{padding-left:20px!important;padding-right:20px!important}}
+html body.airo-theme .airo-hero h2.element-text{font:400 21px/1.45 'Golos Text',Arial,sans-serif!important;letter-spacing:0!important;text-align:left!important}
+html body.airo-theme .airo-hero .airo-hero-accent{color:#0098c3!important}
+.airo-garments{display:none;pointer-events:none}
+.airo-navigation summary{list-style:none}.airo-navigation summary::-webkit-details-marker{display:none}
+@media(min-width:1100px){
+ .airo-header .airo-navigation>ul>li:first-child>details>summary{background:#1f6f7a;color:#fff;border-radius:16px;padding:12px 16px;font-weight:500}
+ .airo-header .airo-navigation>ul{align-items:center;gap:16px}
+ html body.airo-theme .airo-home-hero>.main-area{position:relative;z-index:1}
+ html body.airo-theme .airo-home-hero .element-text{max-width:650px!important}
+ html body.airo-theme .airo-home-hero h1.element-text{max-width:650px!important}
+ html body.airo-theme .airo-home-hero .airo-garments{position:absolute;display:block;right:40px;top:42px;width:410px;height:450px;z-index:0}
+ .airo-garments img{position:absolute;object-fit:contain;filter:drop-shadow(0 12px 18px #253c5420)}
+ .airo-garments img:first-child{width:300px;height:430px;right:0;top:4px;transform:rotate(9deg)}
+ .airo-garments img:last-child{width:235px;height:300px;left:-20px;bottom:-12px;transform:rotate(-12deg)}
+}
+@media(min-width:1100px) and (max-width:1279px){html body.airo-theme .airo-home-hero .airo-garments{right:20px;width:340px;opacity:.9}html body.airo-theme .airo-home-hero .element-text{max-width:590px!important}.airo-garments img:first-child{width:250px}.airo-garments img:last-child{width:190px;left:0}}
+@media(max-width:767px){html body.airo-theme .airo-hero h2.element-text{font:400 17px/1.45 'Golos Text',Arial,sans-serif!important}}
+html body.airo-theme .airo-section .layout-type-tabs .tab-wrap.active .tab,html body.airo-theme .airo-section .layout-type-tabs .tab.active{background:#1f6f7a!important;color:#fff!important;--tabColor:#1f6f7a!important;--tabContrast:#fff!important}
+html body.airo-theme .airo-section .layout-type-tabs .tab-wrap.active .tab-label,html body.airo-theme .airo-section .layout-type-tabs .tab.active .tab-label{color:#fff!important}
+html body.airo-theme .airo-footer .element-text,html body.airo-theme .airo-footer .apply-text-style{color:#fff!important}
+/* Native CTA overlays use z-index:1000. Keep navigation above panels, below the native modal layer (3000). */
+html body.airo-theme .airo-header{z-index:2000}
+html body.airo-theme .airo-header .airo-navigation{z-index:1}
+html body.airo-theme .airo-section{isolation:isolate;position:relative;z-index:0}
+/* Flexbe fits a 1200px desktop canvas below 1200. Compensate only noncatalog text/targets. */
+@media(min-width:768px) and (max-width:1199px){
+ html body.airo-theme .airo-section .element-text{font-size:calc(16px * var(--airo-font-scale,1))!important}
+ html body.airo-theme .airo-section h1.element-text{font-size:60px!important}
+ html body.airo-theme .airo-section h2.element-text,html body.airo-theme .airo-section .text-style-title{font-size:44px!important}
+ html body.airo-theme .airo-section h3.element-text{font-size:calc(20px * var(--airo-font-scale,1))!important}
+ html body.airo-theme .airo-hero h2.element-text,html body.airo-theme .airo-hero h2.element-text.text-style-subtitle{font-size:calc(18px * var(--airo-font-scale,1))!important}
+ html body.airo-theme .airo-section .component-button,html body.airo-theme .airo-section .dr-price-button{min-height:calc(56px * var(--airo-font-scale,1))!important}
+ html body.airo-theme .airo-section .component-button .btn-text{font-size:calc(17px * var(--airo-font-scale,1))!important}
+ html body.airo-theme .airo-section :is(.faq-summary,.faq-question,.faq-answer,.spoiler-text-title,.spoiler-text-desc){font-size:calc(16px * var(--airo-font-scale,1))!important}
+ html body.airo-theme .airo-section .form-field :is(input,textarea){font-size:calc(16px * var(--airo-font-scale,1))!important;min-height:calc(54px * var(--airo-font-scale,1))!important}
+ html body.airo-theme .airo-header .airo-phone{font-size:calc(15px * var(--airo-font-scale,1))}
+ html body.airo-theme .airo-header .airo-city{font-size:calc(14px * var(--airo-font-scale,1))}
+ html body.airo-theme .airo-header .airo-menu-toggle{width:calc(48px * var(--airo-font-scale,1));height:calc(48px * var(--airo-font-scale,1))}
+ html body.airo-theme .airo-header .airo-navigation a,html body.airo-theme .airo-header .airo-navigation summary{font-size:calc(14px * var(--airo-font-scale,1))}
+ html body.airo-theme .airo-section .flexbe-cards,html body.airo-theme .airo-section .flexbe-cards.cards-4{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(min-width:768px) and (max-width:1099px){
+ html body.airo-theme .airo-header .airo-navigation{top:calc(96px * var(--airo-font-scale,1));max-height:calc(100dvh - 110px);overflow:auto}
+ html body.airo-theme .airo-header .airo-navigation>ul{grid-template-columns:1fr}
+ html body.airo-theme .airo-header .airo-navigation a,html body.airo-theme .airo-header .airo-navigation summary{display:flex;align-items:center;min-height:calc(44px * var(--airo-font-scale,1));font-size:calc(16px * var(--airo-font-scale,1))}
+}
+@media(min-width:768px) and (max-width:1199px){
+ html body.airo-theme .airo-section :is(.form-field-title,.policy-data-warning,.form-field-error){font-size:calc(14px * var(--airo-font-scale,1))!important}
+}
+/* Call-tracking can wrap phone digits in inline fading spans after page load. */
+html body.airo-theme .airo-header .airo-phone *{opacity:1!important}
+html body.airo-theme .airo-footer a[href^="tel:"],html body.airo-theme .airo-footer a[href^="tel:"] *{color:#fff!important;opacity:1!important}
+html body.airo-theme .airo-footer .component-menu .menu-item-text,html body.airo-theme .airo-footer .component-menu .menu-item-text *{color:#f7fbfc!important}
+html body.airo-theme .airo-footer .component-menu-list--nested{background:#242424!important;--currentColor:#f7fbfc!important;--menuItemColor:#f7fbfc!important}
+html body.airo-theme .airo-footer .component-menu .folder-arrow{fill:currentColor!important}
+html body.airo-theme .airo-footer .component-icon{color:#f7fbfc!important;--iconColor:#f7fbfc!important}
+html body.airo-theme .airo-footer .component-icon .icon{fill:currentColor!important}
+html body.airo-theme .airo-footer .component-logo-img{filter:brightness(0) invert(1)}
+html body.airo-theme .airo-section.airo-footer .element-text a[href^="tel:"],html body.airo-theme .airo-section.airo-footer .element-text a[href^="tel:"] *{color:#fff!important;opacity:1!important}
+/* Brand corrections: our own chrome, forms, focus and cookies; provider frames stay independent. */
+html body.airo-theme :is(.cookies-wrap,.modal-list) a{color:#1f6f7a!important}
+html body.airo-theme :is(.cookies-wrap,.modal-list) a:hover{color:#46828a!important}
+html body.airo-theme :is(.cookies-wrap,.modal-list) :focus-visible{outline-color:#1f6f7a!important}
+html body.airo-theme .airo-benefits .airo-card{border:0!important;outline:0!important;box-shadow:none!important;--borderWidth:0px!important;--zoneBorderWidth:0px!important}
+html body.airo-theme .airo-benefits .airo-card>:is(.bg-fill,.bg-fill-hover,.bg-border,.bg-border-hover,.bg-shadow){display:none!important}
+html body.airo-theme .airo-benefits .airo-card .text-style-subtitle{font-size:22px!important;line-height:1.3!important;font-weight:500!important}
+html body.airo-theme .airo-benefits .airo-card .text-style-caption{font-size:16px!important;line-height:24px!important;color:#647078!important}
+html body.airo-theme .airo-benefits .airo-card .element-item{padding-top:0!important;padding-bottom:0!important}
+html body.airo-theme .airo-icon-grid{background:#f5f5f7!important}
+html body.airo-theme .airo-icon-grid .airo-card{background:transparent!important;border:0!important;box-shadow:none!important}
+html body.airo-theme .airo-icon-grid .airo-card>:is(.bg-fill,.bg-fill-hover,.bg-border,.bg-border-hover,.bg-shadow){display:none!important}
+html body.airo-theme .airo-section .component-button,html body.airo-theme .modal-list .component-button{display:inline-flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;--textAlign:center!important;--justifyContent:center!important}
+html body.airo-theme .airo-section .button-wrapper{display:flex!important;align-items:center!important;justify-content:center!important}
+html body.airo-theme .airo-section .component-button .btn-text,html body.airo-theme .modal-list .component-button .btn-text{display:block!important;text-align:center!important;margin:0!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;translate:none!important}
+html body.airo-theme .airo-section .component-button.dr-price-button{width:100px!important;min-width:100px!important;max-width:100px!important;flex:0 0 100px!important;padding-left:10px!important;padding-right:10px!important}
+html body.airo-theme .airo-reviews-section .airo-review-widget-item{height:auto!important;min-height:0!important;padding:0!important;margin:12px 0!important}
+html body.airo-theme .airo-reviews-section .airo-review-widget-item>.element-content{padding:0!important}
+html body.airo-theme .airo-reviews-section .airo-review-frame-holder{display:none!important;margin:0!important;min-height:0!important}
+html body.airo-theme .airo-reviews-section .airo-review-has-widget .airo-review-frame-holder{display:flex!important;margin-top:20px!important}
+.airo-review-stars{display:flex;align-items:center;justify-content:center;gap:8px;color:#0098c3;font-size:32px;line-height:1}
+.airo-review-stars span{display:block}
+.airo-navigation summary{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.airo-navigation summary::after,.airo-all-pages>summary::after{content:'';width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);flex:0 0 8px;transition:transform .15s}
+.airo-navigation details[open]>summary::after,.airo-all-pages[open]>summary::after{transform:rotate(225deg)}
+html body.airo-theme .airo-header .airo-navigation details details>ul{position:static!important;box-shadow:none!important;background:transparent!important;padding:0 0 0 14px!important;margin:12px 0 0!important;max-height:none!important;width:auto!important;overflow:visible!important}
+html body.airo-theme .airo-header .airo-navigation details details a{white-space:normal}
+html body.airo-theme .airo-native-pages-menu{display:none!important}
+.airo-all-pages{width:100%;margin:24px auto 0;max-width:1168px;font-family:'Golos Text',Arial,sans-serif;color:#fff}
+.airo-all-pages>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;min-height:48px;list-style:none;padding:12px 0;border-top:1px solid #ffffff30;font-weight:500}
+.airo-all-pages>summary::-webkit-details-marker{display:none}
+.airo-all-pages ul{list-style:none;padding:20px 0 0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
+.airo-all-pages a{display:block;color:#fff!important;line-height:1.5;padding:8px 0;text-decoration:none}
+.airo-all-pages a:hover{text-decoration:underline}
+.airo-all-pages :focus-visible{outline:3px solid #0098c3;outline-offset:3px}
+@media(min-width:1100px){.airo-header .airo-navigation>ul>li>details{position:relative}.airo-header .airo-navigation>ul>li>details>ul{width:min(700px,calc(100vw - 48px));max-width:calc(100vw - 48px);left:0;top:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}.airo-header .airo-navigation>ul>li>details:not([open])>ul{display:none}}
+@media(max-width:767px){.airo-review-stars{font-size:26px}.airo-all-pages ul{grid-template-columns:1fr}.airo-all-pages>summary{min-height:48px}html body.airo-theme .airo-benefits .airo-card .text-style-subtitle{font-size:20px!important}}
+@media(min-width:768px) and (max-width:1199px){html body.airo-theme .airo-section .component-button.dr-price-button{width:calc(100px * var(--airo-font-scale,1))!important;min-width:calc(100px * var(--airo-font-scale,1))!important;max-width:calc(100px * var(--airo-font-scale,1))!important;flex-basis:calc(100px * var(--airo-font-scale,1))!important}html body.airo-theme .airo-benefits .airo-card .text-style-subtitle{font-size:calc(20px * var(--airo-font-scale,1))!important}html body.airo-theme .airo-benefits .airo-card .text-style-caption{font-size:calc(16px * var(--airo-font-scale,1))!important;line-height:1.5!important}.airo-all-pages{font-size:calc(16px * var(--airo-font-scale,1))}}
+/* An icon must not push the requested label off the geometric button center. */
+html body.airo-theme .airo-section .component-button:has(.btn-icon){padding-left:52px!important;padding-right:52px!important}
+html body.airo-theme .airo-section .component-button .btn-icon{position:absolute!important;left:20px!important;right:auto!important;top:50%!important;margin:0!important;transform:translateY(-50%)!important}
+html body.airo-theme .airo-section .component-button .btn-icon.icon-right{right:20px!important;left:auto!important}
+/* The order-page assurances are four native column zones, not Flexbe cards. */
+html body.airo-theme .airo-icon-zones .airo-icon-cell{background:transparent!important;border:0!important;box-shadow:none!important;--componentBgColor:transparent!important;--componentBgOpacity:0!important}
+html body.airo-theme .airo-icon-zones .airo-icon-cell>:is(.bg-fill,.bg-fill-hover,.bg-border,.bg-border-hover,.bg-shadow){display:none!important}
+html body.airo-theme .airo-icon-zones .flexbe-row{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:24px!important;margin:0!important;width:100%!important}
+html body.airo-theme .airo-icon-zones .flexbe-column{width:100%!important;max-width:100%!important;flex-basis:auto!important;margin:0!important;padding:0!important}
+html body.airo-theme .airo-icon-zones .element-content.flow-row{display:flex!important;flex-direction:column!important;align-items:center!important;gap:16px!important}
+html body.airo-theme .airo-icon-zones .element-text-wrap{text-align:center!important;padding:0!important}
+html body.airo-theme .airo-icon-zones .element-text--title{font-size:20px!important;font-weight:500!important;line-height:1.3!important}
+html body.airo-theme .airo-icon-zones .element-text--subtitle{font-size:16px!important;line-height:24px!important;color:#647078!important}
+html body.airo-theme .airo-icon-zones .component-icon{--iconSizeFallback:64px!important;--iconSize:64px!important;--iconColor:#1f6f7a!important;color:#1f6f7a!important;background:transparent!important;border:0!important}
+html body.airo-theme .airo-icon-zones .component-icon .icon-wrap{background:transparent!important;border:0!important;box-shadow:none!important}
+@media(max-width:767px){html body.airo-theme .airo-icon-zones .flexbe-row{grid-template-columns:1fr!important;gap:28px!important}}
+@media(min-width:768px) and (max-width:1199px){html body.airo-theme .airo-icon-zones .flexbe-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}html body.airo-theme .airo-icon-zones .element-text--title{font-size:calc(20px * var(--airo-font-scale,1))!important}html body.airo-theme .airo-icon-zones .element-text--subtitle{font-size:calc(16px * var(--airo-font-scale,1))!important;line-height:1.5!important}.airo-review-stars{font-size:calc(32px * var(--airo-font-scale,1))}}
+/* These legacy blocks now paint light panels/cards. Reset only their exact white inline copy. */
+html body.airo-theme .airo-section[data-id="804156588"] .element-text :is(span[style="color: #ffffff;" i],span[style="color:  #ffffff" i],span[style="color: #ffffff" i]):not(.component-image *):not(.component-button *),
+html body.airo-theme .airo-section[data-id="828773706"] .airo-card .element-text :is(span[style="color: #ffffff;" i],span[style="color:  #ffffff" i],span[style="color: #ffffff" i]):not(.component-image *):not(.component-button *){color:#2b2b2b!important}
+/* The imported compact hero keeps its desktop garment; on mobile it overlaps the final copy. */
+@media(max-width:767px){html body.airo-theme .airo-section.airo-hero[data-id="324871849"]>.free-area>[data-id="940611455"][data-e-id="media01"]{display:none!important}}
+/* Unified presentation: the original controls and calculations retain their behavior. */
+html body.airo-theme{--dr-font:'Golos Text',Arial,sans-serif!important;--fontFamily:'Golos Text',Arial,sans-serif!important;--customFontFamily:'Golos Text',Arial,sans-serif!important;font-family:'Golos Text',Arial,sans-serif!important}
+html body.airo-theme :is(.dr-catalog-shell,.dr-selector,.dr-review,.dr-order-form,.dr-order-card,.dr-cart-toggle,.modal-list,.cookies-wrap,.multi-calc){--dr-font:'Golos Text',Arial,sans-serif!important;--fontFamily:'Golos Text',Arial,sans-serif!important;font-family:'Golos Text',Arial,sans-serif!important}
+html body.airo-theme :is(.dr-catalog-shell,.dr-selector,.dr-review,.dr-order-form,.dr-order-card,.modal-list,.cookies-wrap,.multi-calc) :is(h1,h2,h3,h4,p,label,input,select,textarea,button,a,summary,strong,small,.element-text,.apply-text-style,.option-name-item,.option-price-item,.zone-products__title,.zone-products__price,.btn-text){font-family:'Golos Text',Arial,sans-serif!important}
+html body.airo-theme .airo-section .airo-card{height:auto!important;min-height:0!important;align-self:stretch;--zoneMinHeight:0px!important;--minHeight:0px!important;border:0!important;box-shadow:none!important}
+html body.airo-theme .airo-section .airo-card>.elements-list{height:auto!important;min-height:0!important;justify-content:flex-start!important;--elementJustify:flex-start!important}
+html body.airo-theme .airo-benefits .flexbe-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html body.airo-theme .airo-benefits .airo-card{padding:28px!important;border:0!important;outline:0!important;--borderWidth:0px!important;--zoneBorderWidth:0px!important;background:#fff!important}
+html body.airo-theme .airo-benefits .airo-card :is(.bg-preview,.bg-fill,.bg-border,.bg-shadow,.bg-fill-hover,.bg-border-hover){display:none!important}
+html body.airo-theme .airo-benefits .airo-card::before,html body.airo-theme .airo-benefits .airo-card::after{display:none!important}
+html body.airo-theme .airo-benefits .airo-card :is(.content-zone,.element-content,.element-text-wrap){background:transparent!important;border:0!important;box-shadow:none!important}
+html body.airo-theme .airo-benefits .airo-card :is(.text-style-subtitle,.text-style-h3){font-size:22px!important;line-height:1.3!important;font-weight:500!important}
+html body.airo-theme .airo-benefits .airo-card .element-item{padding:0!important}
+html body.airo-theme .airo-price-section :is(.spoiler-text-title,.spoiler-text-desc,.spoiler-text-title .element-text,.spoiler-text-desc .element-text){font-size:16px!important;line-height:24px!important;font-weight:500!important}
+html body.airo-theme .airo-price-section :is(.spoiler-text-title,.spoiler-text-desc,.spoiler-text-title .element-text,.spoiler-text-desc .element-text) :is(strong,b,span){font-weight:500!important;font-family:inherit!important}
+html body.airo-theme .airo-price-section :is(.spoiler-price,.spoiler-price .element-text,.spoiler-text-price,.dr-price-button,.dr-price-button .btn-text){font-weight:600!important;font-family:'Golos Text',Arial,sans-serif!important}
+html body.airo-theme :is(.airo-furniture-prices,.airo-footwear-prices) .airo-card{height:auto!important;min-height:0!important;background:#fff!important;padding:24px!important;overflow:hidden;--zonePadding:0px!important}
+html body.airo-theme :is(.airo-furniture-prices,.airo-footwear-prices) .airo-card :is(.element-item,.element-content,.elements-list){height:auto!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important;flex-grow:0!important}
+html body.airo-theme :is(.airo-furniture-prices,.airo-footwear-prices) .airo-card .element-item{margin:0!important;flex-basis:auto!important}
+html body.airo-theme :is(.airo-furniture-prices,.airo-footwear-prices) .airo-card :is(.content-zone,.element-content,.elements-list){background:transparent!important;border:0!important;box-shadow:none!important}
+html body.airo-theme .airo-furniture-prices .airo-card .component-image{height:220px!important;padding:0!important;background:#fff!important}
+html body.airo-theme .airo-furniture-prices .airo-card .component-image img{object-fit:contain!important;width:100%!important;height:100%!important;position:absolute!important;inset:0!important}
+html body.airo-theme .airo-footwear-prices .airo-card>.bg-fill[data-type="image"]{display:block!important;position:relative!important;inset:auto!important;width:100%!important;height:200px!important;min-height:200px!important;opacity:1!important;transform:none!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;margin-bottom:20px!important;border-radius:16px!important}
+html body.airo-theme .airo-footwear-prices .airo-card>:is(.bg-preview,.bg-border,.bg-shadow){display:none!important}
+html body.airo-theme .airo-footwear-prices .airo-card .fill-space{flex-grow:0!important}
+/* The media slot follows the copy in the DOM, and takes a separate column at desktop widths. */
+html body.airo-theme .airo-hero-has-media{display:grid!important;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)!important;align-items:center!important;gap:32px!important}
+html body.airo-theme .airo-hero-has-media>.main-area{width:100%!important;min-width:0!important;grid-column:1!important}
+html body.airo-theme .airo-hero-has-media>.main-area .layout-type-column>.content-zone{width:100%!important;max-width:100%!important;flex-basis:100%!important;min-width:0!important}
+html body.airo-theme .airo-hero-has-media>.main-area .layout-type-column{display:flex!important;flex-direction:column!important}
+html body.airo-theme .airo-hero .airo-empty-media-area{display:none!important}
+html body.airo-theme .airo-hero-media{display:flex!important;position:relative!important;align-items:center;justify-content:center;gap:12px;grid-column:2!important;width:100%!important;min-width:0!important;max-height:none!important;overflow:visible!important}
+html body.airo-theme .airo-hero .airo-hero-media-item{display:block!important;position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;translate:none!important;margin:0!important;width:100%!important;max-width:430px!important;height:420px!important;min-width:0!important;flex:1 1 0!important;--freeWidth:100%!important;--freeHeight:420px!important}
+html body.airo-theme .airo-hero-media-item>.element-content{position:relative!important;width:100%!important;height:100%!important;transform:none!important;inset:auto!important}
+html body.airo-theme .airo-hero-media-item .component-image{width:100%!important;height:100%!important;padding:0!important;overflow:visible!important;border-radius:0!important}
+html body.airo-theme .airo-hero-media-item .component-image img{width:100%!important;height:100%!important;object-fit:contain!important;position:absolute!important;inset:0!important}
+html body.airo-theme .airo-hero .airo-hero-media .airo-garments{position:relative!important;inset:auto!important;display:block!important;opacity:1!important}
+html body.airo-theme .airo-hero .airo-hero-badge{display:flex!important;flex-wrap:wrap!important;gap:12px!important;align-items:center!important;width:100%!important;max-width:100%!important;min-width:0!important}
+html body.airo-theme .airo-hero-badge .component-icon{flex:0 0 auto!important}
+html body.airo-theme .airo-hero-badge .element-text-wrap{width:auto!important;max-width:100%!important;min-width:0!important;flex:1 1 150px!important;white-space:normal!important}
+html body.airo-theme .airo-hero-badge .element-text{overflow-wrap:anywhere!important;white-space:normal!important}
+html body.airo-theme .airo-brand-banner{background:#1f6f7a!important;--currentColor:#fff!important;--textColor:#fff!important;color:#fff!important}
+html body.airo-theme .airo-brand-banner .element-text,html body.airo-theme .airo-brand-banner .element-text *{color:#fff!important}
+html body.airo-theme .airo-brand-banner .content-zone{background:transparent!important;border:0!important;box-shadow:none!important}
+html body.airo-theme .airo-brand-banner .content-zone>:is(.bg-fill,.bg-preview,.bg-border,.bg-shadow){display:none!important}
+html body.airo-theme .multi-calc{max-width:100%!important;width:100%!important;box-sizing:border-box;color:#2b2b2b!important;font-family:'Golos Text',Arial,sans-serif!important}
+html body.airo-theme .multi-calc :is(input,select,textarea,button,a){font-family:'Golos Text',Arial,sans-serif!important;font-size:16px!important;line-height:24px!important}
+html body.airo-theme .multi-calc :is(button,.multi-calc__tg){border-radius:16px!important;background:#1f6f7a!important;color:#fff!important}
+html body.airo-theme .multi-calc :is(input,select){accent-color:#1f6f7a;border-radius:12px!important}
+html body.airo-theme .multi-calc__card{border:0!important;background:#fff!important;border-radius:24px!important;box-shadow:none!important}
+html body.airo-theme .multi-calc :is(.multi-calc__title,.multi-calc__card-title){font-family:'Golos Text',Arial,sans-serif!important}
+@media(max-width:767px){
+ html body.airo-theme .airo-benefits .flexbe-cards{grid-template-columns:1fr!important}
+ html body.airo-theme .airo-benefits .airo-card{padding:24px!important;border-radius:20px!important}
+ html body.airo-theme .airo-benefits .airo-card :is(.text-style-subtitle,.text-style-h3){font-size:20px!important}
+ html body.airo-theme .airo-hero-has-media{grid-template-columns:minmax(0,1fr)!important;gap:24px!important}
+ html body.airo-theme .airo-hero-media{grid-column:1!important;grid-row:auto!important;order:2!important}
+ html body.airo-theme .airo-hero .airo-hero-media-item{height:260px!important;max-width:300px!important;--freeHeight:260px!important}
+ html body.airo-theme .airo-hero-media .airo-garments{display:none!important}
+ html body.airo-theme .airo-hero-media:has(>.airo-garments:only-child){display:none!important}
+}
+/* Native text tokens are local on each style node; reset them as well as the body. */
+html body.airo-theme.dr-unified :is(.apply-text-style,[class*="text-style-"],[class*="font-family-"]){--fontFamily:'Golos Text',Arial,sans-serif!important;--customFontFamily:'Golos Text',Arial,sans-serif!important}
+html body.airo-theme :is(.dr-cart-review,.dr-confirmation,.dr-checkout-page,.dr-page,.dr-cart-toggle){--dr-font:'Golos Text',Arial,sans-serif!important;font-family:'Golos Text',Arial,sans-serif!important}
+html body.airo-theme :is(.dr-catalog-shell,.dr-selector,.dr-cart-review,.dr-order-form,.dr-order-card,.dr-confirmation,.dr-page,.dr-cart-toggle,.modal-list,.cookies-wrap,.multi-calc) :not(svg):not(svg *):not([class*="icon"]):not([class*="icon"] *){font-family:'Golos Text',Arial,sans-serif!important}
+html body.airo-theme .airo-section .element-text :not(svg):not(svg *):not([class*="icon"]):not([class*="icon"] *){font-family:inherit!important}
+/* Shoe-card backgrounds become a top media slot, never a native side column. */
+html body.airo-theme .airo-footwear-prices .airo-card{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important}
+html body.airo-theme .airo-footwear-prices .airo-card>.bg-fill[data-type="image"]{flex:0 0 200px!important;max-width:100%!important}
+html body.airo-theme .airo-footwear-prices .airo-card>.elements-list{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;flex:1 1 auto!important;width:100%!important;max-width:100%!important;min-width:0!important;gap:12px!important}
+html body.airo-theme .airo-footwear-prices .airo-card>.elements-list>.element-item{width:100%!important;max-width:100%!important;min-width:0!important;flex:0 0 auto!important}
+html body.airo-theme .airo-footwear-prices .airo-card>.elements-list>.element-item:last-child:has(.component-button){margin-top:auto!important;padding-top:16px!important}
+html body.airo-theme .airo-footwear-prices :is(.spoiler-list,.spoiler-text,.spoiler-text-content,.spoiler-text-main,.spoiler-text-title){width:100%!important;min-width:0!important;max-width:100%!important}
+html body.airo-theme .airo-footwear-prices .spoiler-text-title{display:flex!important;align-items:baseline!important;justify-content:space-between!important;gap:12px!important}
+html body.airo-theme .airo-footwear-prices .spoiler-text-title>.element-text{min-width:0!important;flex:1 1 auto!important;word-break:normal!important;overflow-wrap:normal!important}
+html body.airo-theme .airo-footwear-prices .spoiler-text-price{flex:0 0 auto!important;white-space:nowrap!important;margin:0!important}
+/* Native free-layout text widths are per-element; the new hero owns the copy column width. */
+html body.airo-theme .airo-hero>.main-area :is(.element-item,.element-content,.elements-list,.element-text-wrap){width:100%!important;max-width:100%!important;min-width:0!important;flex-basis:auto!important;box-sizing:border-box!important}
+html body.airo-theme .airo-hero>.main-area .element-item{align-self:stretch!important}
+html body.airo-theme .airo-hero>.main-area h1.element-text{width:100%!important;max-width:100%!important}
+/* Keep heading weight on its styled leaves and normalize labels beside native price controls. */
+html body.airo-theme .airo-hero h1.element-text :is(span,strong,b){font-weight:600!important}
+html body.airo-theme .airo-price-section .buttons-holder>.element-text,html body.airo-theme .airo-price-section .buttons-holder>.element-text :is(span,strong,b){font-size:16px!important;line-height:24px!important;font-weight:500!important}
+/* Free-box badges and notes keep their copy but participate in the hero's flow. */
+html body.airo-theme .airo-hero>.main-area .elements-list--container{position:relative!important;height:auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important}
+html body.airo-theme .airo-hero>.main-area .elements-list--container[data-direction="row"]{flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important}
+html body.airo-theme .airo-hero>.main-area .elements-list--container>.element-item--free{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;translate:none!important;height:auto!important;min-height:0!important;flex:1 1 auto!important}
+html body.airo-theme .airo-hero>.main-area .elements-list--container>.element-item--free[data-e-id="icon01"]{width:32px!important;max-width:32px!important;flex:0 0 32px!important;height:32px!important}
+html body.airo-theme .airo-hero>.main-area .elements-list--container>.element-item--free[data-e-id="icon01"] .element-content{height:32px!important}
+html body.airo-theme .airo-hero>.main-area .elements-list--container>.element-border{display:none!important}
+html body.airo-theme .airo-hero .component-icon{width:32px!important;height:32px!important;min-width:32px!important;max-width:32px!important;flex:0 0 32px!important;--iconSize:32px!important;--iconSizeFallback:32px!important;--iconSize_mobile:32px!important}
+html body.airo-theme .airo-hero .component-icon :is(.icon-wrap,.icon,svg){width:32px!important;height:32px!important;max-width:32px!important;max-height:32px!important}
+html body.airo-theme .airo-hero>.main-area .elements-list--container[data-direction="row"]>.element-item[data-e-id="box"]{width:auto!important;max-width:100%!important;min-width:0!important;flex:1 1 150px!important}
+html body.airo-theme .airo-hero>.main-area .elements-list--container[data-direction="row"]>.element-item--free[data-e-id="text01"]{width:auto!important;min-width:0!important;flex:1 1 120px!important}
+/* Legacy static items reserve illustration space with large horizontal padding. */
+html body.airo-theme .airo-section.airo-hero>.main-area .element-item.element-item--static{padding:0!important}
+html body.airo-theme .airo-section.airo-hero>.main-area h1.element-text,html body.airo-theme .airo-section.airo-hero>.main-area h1.element-text :is(span,strong,b,[style]){font-weight:600!important}
+/* Paired native free icons share one slot before their existing badge text. */
+html body.airo-theme .airo-hero>.main-area .elements-list--container.airo-hero-free-badge{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:12px!important}
+html body.airo-theme .airo-hero>.main-area .airo-hero-free-badge>.element-item{position:relative!important;width:auto!important;min-width:0!important;flex:1 1 0!important;height:auto!important;inset:auto!important;transform:none!important;translate:none!important}
+html body.airo-theme .airo-hero .airo-hero-free-badge>.element-item>.element-content{position:relative!important;inset:auto!important;left:0!important;top:0!important;transform:none!important;translate:none!important;width:100%!important;height:auto!important;min-height:0!important}
+html body.airo-theme .airo-hero .airo-hero-icon-slot{display:grid!important;position:relative!important;flex:0 0 32px!important;width:32px!important;min-width:32px!important;height:32px!important;align-self:center!important}
+html body.airo-theme .airo-hero .airo-hero-icon-slot>.element-item{grid-area:1/1!important;position:relative!important;inset:auto!important;left:0!important;top:0!important;transform:none!important;translate:none!important;width:32px!important;max-width:32px!important;height:32px!important;min-height:32px!important;padding:0!important;margin:0!important}
+html body.airo-theme .airo-hero .airo-hero-icon-slot>.element-item>.element-content{position:relative!important;inset:auto!important;left:0!important;top:0!important;transform:none!important;translate:none!important;width:32px!important;height:32px!important;padding:0!important}
+html body.airo-theme .airo-footwear-prices .airo-card{--bgShadingColor:transparent!important;--bgAverageColor:#fff!important}
+html body.airo-theme .airo-footwear-prices .airo-card>.bg-fill[data-type="image"]{--bgShadingColor:transparent!important;--bgAverageColor:#fff!important;background-color:#fff!important;filter:none!important;mix-blend-mode:normal!important;box-shadow:none!important}
+html body.airo-theme .airo-footwear-prices .airo-card>.bg-fill[data-type="image"]::before,html body.airo-theme .airo-footwear-prices .airo-card>.bg-fill[data-type="image"]::after{display:none!important;content:none!important;background:none!important}
+/* Custom FAQ modules are outside native text nodes, including collapsed answers. */
+html body.airo-theme .airo-section :is(.faq-wrap,.faq-wrapper,#druzhba-furniture-faq){font-family:'Golos Text',Arial,sans-serif!important}
+/* A badge has one icon and one copy column, even when its legacy source has two text items. */
+html body.airo-theme .airo-hero>.main-area [data-e-id="box"],html body.airo-theme .airo-hero>.main-area [data-e-id="box"]>.element-content{height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important}
+html body.airo-theme .airo-hero .airo-hero-badge-copy{display:flex!important;flex-direction:column!important;gap:8px!important;position:relative!important;flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:100%!important;height:auto!important}
+html body.airo-theme .airo-hero .airo-hero-badge-copy>.element-item,html body.airo-theme .airo-hero .airo-hero-badge-copy>.element-item>.element-content{position:relative!important;inset:auto!important;left:0!important;top:0!important;transform:none!important;translate:none!important;flex:0 0 auto!important;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:0!important;padding:0!important;margin:0!important}
+html body.airo-theme .airo-hero>.main-area .airo-hero-badge{flex-wrap:nowrap!important;align-items:center!important;gap:12px!important;height:auto!important;min-height:0!important}
+html body.airo-theme .airo-hero>.main-area .airo-hero-badge>.element-text-wrap{width:auto!important;flex:1 1 0!important;min-width:0!important;max-width:100%!important}
+html body.airo-theme .airo-hero>.main-area .airo-hero-badge>.component-icon{flex:0 0 32px!important}
+/* Keep decorative shapes inside the image column; they cannot cover the copy. */
+html body.airo-theme .airo-hero-media{isolation:isolate!important;overflow:hidden!important;border-radius:24px!important}
+html body.airo-theme .airo-hero-media>.airo-hero-media-item{z-index:1!important}
+html body.airo-theme .airo-hero-media>.airo-hero-decoration{position:absolute!important;inset:0!important;left:0!important;top:0!important;width:100%!important;height:100%!important;min-height:0!important;max-width:100%!important;transform:none!important;translate:none!important;z-index:0!important;pointer-events:none!important}
+html body.airo-theme .airo-hero-decoration>.element-content{position:absolute!important;inset:0!important;left:0!important;top:0!important;width:100%!important;height:100%!important;transform:none!important;translate:none!important}
+@media(max-width:767px){
+ html body.airo-theme .airo-hero>.main-area .elements-list--container[data-direction="row"]:not(.airo-hero-free-badge){flex-direction:column!important;align-items:stretch!important;gap:18px!important;height:auto!important}
+ html body.airo-theme .airo-hero>.main-area .elements-list--container[data-direction="row"]:not(.airo-hero-free-badge)>.element-item{width:100%!important;min-width:0!important;flex:0 0 auto!important;height:auto!important;min-height:0!important}
+ html body.airo-theme .airo-hero>.main-area .airo-hero-badge,html body.airo-theme .airo-hero>.main-area .airo-hero-free-badge{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:12px!important}
+ html body.airo-theme .airo-hero .component-icon,html body.airo-theme .airo-hero .component-icon :is(.icon-wrap,.icon,svg){width:28px!important;height:28px!important;min-width:28px!important;max-width:28px!important;max-height:28px!important;--iconSize:28px!important;--iconSizeFallback:28px!important;--iconSize_mobile:28px!important}
+ html body.airo-theme .airo-hero .airo-hero-icon-slot,html body.airo-theme .airo-hero .airo-hero-icon-slot>.element-item,html body.airo-theme .airo-hero .airo-hero-icon-slot>.element-item>.element-content{width:28px!important;min-width:28px!important;max-width:28px!important;height:28px!important;min-height:28px!important;flex-basis:28px!important}
+ html body.airo-theme .airo-hero>.main-area .airo-hero-badge>.component-icon{flex-basis:28px!important}
+}
+/* Plain text nodes have natural line-box height; native free-item autoheight cannot collapse them. */
+html body.airo-theme .airo-section.airo-hero .airo-hero-badge-copy>.element-text{position:static!important;display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;flex:0 0 auto!important;padding:0!important;margin:0!important;transform:none!important;translate:none!important;white-space:normal!important;font-size:16px!important;line-height:24px!important}
+/* Carpet process CTA retains its native action and element scope in a normal footer flow. */
+html body.airo-theme .airo-section .airo-section-actions{display:flex!important;justify-content:center!important;position:relative!important;width:100%!important;min-width:0!important;height:auto!important;margin:28px 0 0!important;padding:0!important}
+html body.airo-theme .airo-section .airo-section-actions>.airo-flow-action,html body.airo-theme .airo-section .airo-section-actions>.airo-flow-action>.element-content{position:relative!important;inset:auto!important;left:0!important;top:0!important;transform:none!important;translate:none!important;width:100%!important;max-width:400px!important;min-width:0!important;height:auto!important;min-height:0!important;flex:0 1 auto!important;padding:0!important;margin:0!important}
+html body.airo-theme .airo-section .airo-section-actions .component-button{width:100%!important;max-width:100%!important}
+/* Equal landing-card rows keep every CTA at the same lower inset. Catalog options are separate. */
+html body.airo-theme .airo-furniture-prices .airo-card{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important}
+html body.airo-theme .airo-furniture-prices .airo-card>.elements-list{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;flex:1 1 auto!important;width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important}
+html body.airo-theme .airo-furniture-prices .airo-card>.elements-list>.element-item{flex:0 0 auto!important;width:100%!important;max-width:100%!important;min-width:0!important}
+html body.airo-theme .airo-furniture-prices .airo-card>.elements-list>.element-item:last-child:has(.component-button){margin-top:auto!important;padding-top:16px!important}
+/* Native catalog action anchors receive the click across the complete visible label. */
+html body.airo-theme .dr-catalog-shell .zone-products__button .btn-text,html body.airo-theme .dr-catalog-shell .zone-products__button .btn-text *{pointer-events:none!important}
+/* Call-tracking may add fading digit wrappers to the separate checkout header. */
+html body.airo-theme .dr-page-header .dr-header-phone,html body.airo-theme .dr-page-header .dr-header-phone *{opacity:1!important}
