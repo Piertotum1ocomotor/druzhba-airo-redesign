@@ -116,9 +116,52 @@
       }
     };
 
+    // Responsive copies keep their own native forms and action IDs, but share one hero role.
+    const promoteHeading = node => {
+      if(!node || node.tagName==='H1')return node;
+      const heading=document.createElement('h1');
+      for(const attr of node.attributes)heading.setAttribute(attr.name,attr.value);
+      while(node.firstChild)heading.append(node.firstChild);
+      node.replaceWith(heading);return heading;
+    };
+    const headingText=node=>{const copy=node?.cloneNode(true);if(!copy)return '';copy.querySelectorAll('br').forEach(br=>br.replaceWith(' '));return copy.textContent.replace(/\s+/g,' ').trim();};
+    const heroBlocks=[...main.querySelectorAll('[data-b-id="BUNDLE"]')];
+    let canonicalHero=heroBlocks.find(block=>block.querySelector('h1'));
+    if(!canonicalHero && localPath==='/company'){
+      canonicalHero=heroBlocks[0];promoteHeading(canonicalHero?.querySelector('.text-style-title'));
+    }
+    if(canonicalHero?.getAttribute('data-hidden')==='mobile'){
+      const text=headingText(canonicalHero.querySelector('h1'));
+      const twin=heroBlocks.find(block=>block.getAttribute('data-hidden')==='desktop' && [...block.querySelectorAll('.text-style-title,.text-style-h1')].some(el=>headingText(el)===text));
+      if(twin){
+        const title=[...twin.querySelectorAll('.text-style-title,.text-style-h1')].find(el=>headingText(el)===text);
+        promoteHeading(title);canonicalHero.dataset.airoHeroVariant='desktop';twin.dataset.airoHeroVariant='mobile';
+      }else{
+        canonicalHero.removeAttribute('data-hidden');canonicalHero.classList.add('airo-responsive-canonical');
+        // The old company2 mobile copy is a different service; keep its source, not its visible duplicate.
+        if(localPath==='/company2')heroBlocks.filter(block=>block.getAttribute('data-hidden')==='desktop' && block.dataset.id==='901939').forEach(block=>block.classList.add('airo-legacy-hero'));
+      }
+    }
+
     const normalizeHero = block => {
       if(block.dataset.airoHeroFlow)return;
       block.dataset.airoHeroFlow='true';
+      const inlineForm=block.querySelector('form.inline.fields-count-1');
+      if(inlineForm){
+        block.classList.add('airo-hero-form');inlineForm.classList.add('airo-hero-inline-form');
+        for(const link of block.querySelectorAll('a[href*="t.me/"]')){const zone=link.closest('.content-zone');if(zone && !zone.querySelector('form,h1'))zone.classList.add('airo-hero-contact-zone');}
+        const qr=block.querySelector('.component-image[data-img-id="49747237"]');
+        const zone=qr?.closest('.content-zone');
+        if(zone && !zone.querySelector('form,h1')){
+          block.classList.add('airo-hero-has-qr');
+          const aside=document.createElement('aside');aside.className='airo-hero-qr';
+          const mediaItem=qr.closest('.element-item');mediaItem?.classList.add('airo-qr-media-item');
+          qr.classList.add('airo-qr-image');
+          if(localPath==='/puh-pero')qr.querySelector('img')?.setAttribute('alt','QR-код для заказа через Telegram');
+          aside.append(zone);block.append(aside);
+        }
+      }
+
       for(const box of block.querySelectorAll('.elements-list--container')){
         const icons=[...box.children].filter(item=>item.matches('.element-item') && item.querySelector('.component-icon') && !item.querySelector('.element-text'));
         const texts=[...box.children].filter(item=>item.matches('.element-item') && item.querySelector('.element-text'));
@@ -135,7 +178,11 @@
         }
         slot.after(copy);
       }
-      const media=[...block.querySelectorAll('.element-item--free[data-e-id="media01"]')].filter(item=>item.querySelector('.component-image') && !item.querySelector('.element-text,.component-button'));
+      const media=[...block.querySelectorAll('.element-item[data-e-id="media01"]')].filter(item=>item.querySelector('.component-image') && !item.querySelector('.element-text,.component-button') && !item.closest('.airo-hero-qr'));
+      if(!media.length && /^(?:\/carpets|\/carpets_stirka|\/chistka-kovrov|\/himchistka-kovrov|\/professionalnaya-chistka-kovrov)$/.test(localPath)){
+        const subject=document.createElement('div');subject.className='airo-subject-media';subject.setAttribute('aria-hidden','true');
+        const image=document.createElement('img');image.className='airo-subject-image';image.src=base+'/img/51101363.webp';image.alt='';image.width=1536;image.height=1024;subject.append(image);media.push(subject);
+      }
       const art=block.querySelector('.airo-garments');if(art)media.push(art);
       if(media.length){
         const slot=document.createElement('div');slot.className='airo-hero-media';
@@ -149,7 +196,7 @@
     const annotate = () => {
     const blocks = [...main.querySelectorAll('[data-b-id="BUNDLE"], [data-b-id="FOOTER"]')];
     for (const block of blocks) {
-      if (block.querySelector('.custom-category-filter') || block.classList.contains('dr-catalog-shell')) continue;
+      if (block.querySelector('.custom-category-filter') || block.classList.contains('dr-catalog-shell') || block.classList.contains('airo-legacy-hero')) continue;
       block.classList.add('airo-section');
       if (block.matches('footer')) block.classList.add('airo-footer');
       if (block.querySelector('h1')) block.classList.add('airo-hero');
@@ -178,7 +225,21 @@
         }
       }
       if(block.dataset.id==='881794073')block.classList.add('airo-brand-banner');
-      if(block.classList.contains('airo-hero'))normalizeHero(block);
+      if(block.classList.contains('airo-hero')){
+        normalizeHero(block);
+        if(localPath==='/footwear')block.classList.add('airo-hero-subject-blend');
+        if(localPath==='/himchistka-mebeli')block.classList.add('airo-hero-subject-alpha');
+      }
+      if(localPath==='/footwear'){
+        if(block.classList.contains('airo-footwear-prices')){
+          const subjects={'707691010':'52316197','676040984':'52331527','936465499':'52331423','686735714':'52331411','814249130':'52331543','192390371':'52331785'};
+          for(const card of cards){const id=subjects[card.dataset.id];if(!id || card.querySelector(':scope>.airo-price-cutout'))continue;
+            const image=document.createElement('img');image.className='airo-price-cutout';image.src=base+'/img/'+id+'.webp';image.alt='';image.width=1100;image.height=1100;image.setAttribute('aria-hidden','true');card.prepend(image);
+          }
+        }
+        if(block.querySelector('.state-container'))block.classList.add('airo-footwear-gallery');
+        for(const image of block.querySelectorAll('.airo-card>.bg-fill[data-type="image"]'))image.classList.add('airo-subject-background');
+      }
       if(cards.length===4 && cards.every(card=>card.querySelector('.component-icon') && !card.querySelector('.component-image')))block.classList.add('airo-icon-grid');
       if(block.dataset.id==='512997490'){
         block.classList.add('airo-icon-grid','airo-icon-zones');

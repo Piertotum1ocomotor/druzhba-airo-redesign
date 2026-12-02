@@ -1064,7 +1064,7 @@
       requestAnimationFrame(() => document.getElementById('catalog')?.scrollIntoView({block: 'start'}));
     }
     try {
-      const response = await fetch(base + '/_s/druzhba-catalog.json?v=6eaa25b6a44b', {credentials: 'same-origin'});
+      const response = await fetch(base + '/_s/druzhba-catalog.json?v=b02eec8064e3', {credentials: 'same-origin'});
       if (!response.ok) throw new Error('catalog');
       options = await response.json();
       const parts = new Intl.DateTimeFormat('en-CA', {timeZone: 'Asia/Yekaterinburg', year: 'numeric', month: '2-digit', day: '2-digit'}).formatToParts(new Date());
