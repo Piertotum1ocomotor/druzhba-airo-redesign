@@ -1097,7 +1097,15 @@
       cartLink.setAttribute('aria-controls', 'druzhba-cart-review');
       cartLink.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 5h3l3 16h15l3-12H8M12 26h.01M24 26h.01" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-cart-count aria-hidden="true">0</span>';
       cartLink.addEventListener('click', openReview);
-      document.body.append(cartLink);
+      const compactCart = window.matchMedia('(max-width: 767px)');
+      const placeCart = () => {
+        const menu = compactCart.matches && document.querySelector('.airo-header .airo-menu-toggle');
+        if (menu) {
+          if (cartLink.nextElementSibling !== menu) menu.before(cartLink);
+        } else if (cartLink.parentElement !== document.body) document.body.append(cartLink);
+      };
+      compactCart.addEventListener('change', placeCart);
+      placeCart();
       updateCartLink();
     }
     normalizeServiceButtons();

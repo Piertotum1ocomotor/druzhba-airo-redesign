@@ -71,6 +71,7 @@
     }).observe(document.body, {subtree: true, childList: true, attributes: true, attributeFilter: ['href']});
     let pageCatalog = [];
     const localPath = location.pathname.slice(base.length).replace(/index\.html$/, '').replace(/\/$/, '') || '/';
+    const carpetPage = /^\/(?:carpets|carpets_stirka|chistka-kovrov|himchistka-kovrov|professionalnaya-chistka-kovrov)$/.test(localPath);
     const catalogCategory = localPath.startsWith('/outerwear/') ? 409298 : serviceCategories[localPath];
     if (catalogCategory) {
       document.body.dataset.catalogCategory = String(catalogCategory);
@@ -245,6 +246,14 @@
       if(block.dataset.airoHeroFlow)return;
       block.dataset.airoHeroFlow='true';
       const heading = block.querySelector('h1');
+      if (carpetPage && heading) {
+        block.classList.add('airo-carpet-hero');
+        const text = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+        while (text.nextNode()) {
+          const node = text.currentNode;
+          node.data = node.data.replace(/(^|\s)в\s+Екатеринбурге/gu, '$1в\u00a0Екатеринбурге');
+        }
+      }
       const textileLead = 'Почистим от пятен и пыли,';
       const copy = localPath === '/home' ? headingText(heading) : '';
       if (copy.startsWith(textileLead)) {
@@ -340,6 +349,22 @@
       block.classList.add('airo-section');
       if (block.matches('footer')) block.classList.add('airo-footer');
       if (block.querySelector('h1')) block.classList.add('airo-hero');
+      if ((localPath === '/rabota-dostavka' && block.dataset.id === '825963')
+          || (localPath === '/delivery_order' && block.dataset.id === '769335577')) {
+        block.classList.add('airo-service-form');
+        if (localPath === '/delivery_order') block.classList.add('airo-delivery-form');
+        else block.querySelector('.form-submit .component-button:has(.btn-icon)')?.classList.add('airo-contact-button');
+      }
+      if ((localPath === '/' && block.dataset.id === '587444')
+          || (localPath === '/outerwear' && block.dataset.id === '652875')) {
+        block.classList.add('airo-mobile-steps');
+      }
+      if ((localPath === '/company' || localPath === '/price') && block.classList.contains('airo-hero')) {
+        for (const button of block.querySelectorAll('.component-button:has(.btn-icon)')) {
+          const label = button.querySelector('.btn-text')?.textContent.trim() || '';
+          if (/^(?:Заказать звонок|Перейти в WhatsApp)$/iu.test(label)) button.classList.add('airo-contact-button');
+        }
+      }
       if (block.querySelector('.flexbe-cards')) block.classList.add('airo-cards-section');
       if (block.querySelector('[data-component="form"]')) block.classList.add('airo-form-section');
       if (block.querySelector('[data-component="map"]')) block.classList.add('airo-map-section');
@@ -353,6 +378,12 @@
       if(localPath==='/footwear' && block.classList.contains('airo-price-section'))block.classList.add('airo-footwear-prices');
       if(block.querySelector('.multi-calc'))block.classList.add('airo-calculator-section');
       if(/как проходит.*(?:чистка|стирка) ковра/i.test(heading)){
+        if (carpetPage) {
+          block.classList.add('airo-carpet-steps');
+          for (const note of block.querySelectorAll('.container-section-footer .element-text')) {
+            if (/^Средний срок выполнения\s+\d+\s*[-–]\s*\d+\s+дней/u.test(note.textContent.trim())) note.classList.add('airo-turnaround');
+          }
+        }
         for(const item of [...block.querySelectorAll('.element-item--free[data-e-id="button01"]')]){
           if(!item.querySelector('.component-button'))continue;
           const area=block.querySelector(':scope>.main-area');if(!area)continue;
@@ -367,7 +398,7 @@
       if(block.dataset.id==='881794073')block.classList.add('airo-brand-banner');
       if (localPath === '/clothes' && block.querySelector('.element-text--price')) block.classList.add('airo-clothing-prices');
       if (localPath === '/footwear' && block.dataset.id === '587444') normalizeShoeSteps(block);
-      if (/^(?:\/carpets|\/carpets_stirka|\/chistka-kovrov|\/himchistka-kovrov|\/professionalnaya-chistka-kovrov)$/.test(localPath)) normalizeCarpetResults(block);
+      if (carpetPage) normalizeCarpetResults(block);
       if(block.classList.contains('airo-hero')){
         normalizeHero(block);
         if(localPath==='/footwear')block.classList.add('airo-hero-subject-blend');
