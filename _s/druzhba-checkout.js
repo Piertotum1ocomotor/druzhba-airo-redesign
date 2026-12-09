@@ -571,7 +571,7 @@
     selector.innerHTML = `
       <div class="dr-dialog-header"><h2 id="dr-selector-title">Что почистить?</h2><button class="dr-close" type="button" data-close>Закрыть</button></div>
       <div class="dr-selector-controls">
-        <label class="dr-field">Найти услугу<input type="search" data-search placeholder="Что постирать?" autocomplete="off"></label>
+        <label class="dr-field">Поиск по всему каталогу<input type="search" data-search placeholder="Что постирать?" autocomplete="off"></label>
         <div class="dr-categories" role="group" aria-label="Категории услуг"></div>
       </div>
       <div class="dr-products"></div>
@@ -624,7 +624,9 @@
 
   function renderProducts() {
     const list = selector.querySelector('.dr-products');
-    const visible = options.products.filter(product => (!requestedService || product.id === requestedService) && (!activeCategory || product.categories.includes(Number(activeCategory))) && (!search || (product.name + ' ' + product.variants.map(v => v.name).join(' ')).toLowerCase().replaceAll('ё', 'е').includes(search)));
+    const visible = options.products.filter(product => search
+      ? catalogMatches(product, search)
+      : (!requestedService || product.id === requestedService) && (!activeCategory || product.categories.includes(Number(activeCategory))));
     list.replaceChildren();
     if (!visible.length) {
       list.innerHTML = '<p class="dr-empty">Такую услугу пока не нашли. Попробуйте другое название или выберите другую категорию.</p>';
@@ -1125,15 +1127,34 @@
     return Math.max(1, Math.min(4, Math.floor((width + 20) / 240)));
   }
 
+  function catalogCard(product) {
+    const card = document.createElement('article');
+    card.className = 'dr-catalog-card';
+    card.innerHTML = `
+      ${product.image ? `<img src="${escape(imagePath(product.image))}" alt="" loading="lazy">` : ''}
+      <h3>${escape(product.name)}</h3>
+      <p>${escape(priceText(product, product.variants[0]))}</p>
+      <button class="dr-primary" type="button" aria-label="Заказать: ${escape(product.name)}">Заказать</button>`;
+    const order = card.querySelector('button');
+    order.addEventListener('click', () => openSelector(null, product.categories.find(id => options.categories.some(category => category.id === id)), {
+      service: product.id,
+      focus: order,
+    }));
+    return card;
+  }
+
   function installCatalog() {
     if (!document.body.classList.contains('dr-catalog-page') || document.querySelector('.dr-catalog-shell')) return;
+    const main = document.querySelector('.container-list');
+    const serviceCategory = Number(document.body.dataset.catalogCategory) || 0;
     const filter = document.querySelector('.custom-category-filter');
-    const block = document.querySelector('.container-list [data-b-id="PRODUCTS"]');
-    const shell = filter?.closest('.b_block');
+    const block = serviceCategory ? null : main?.querySelector('[data-b-id="PRODUCTS"]');
+    const shell = serviceCategory ? document.createElement('section') : filter?.closest('.b_block');
     const filterElement = filter?.closest('.element-item');
-    if (!shell || !block || !filterElement) return;
+    if (!main || !shell || (!serviceCategory && (!block || !filterElement))) return;
     const categories = options.categories;
-    const products = new Map(options.products.map(product => [String(product.id), product]));
+    let categoryId = serviceCategory;
+    if (serviceCategory) shell.id = 'catalog';
     shell.classList.add('dr-catalog-shell');
     const header = document.createElement('header');
     header.className = 'dr-catalog-header';
@@ -1144,25 +1165,50 @@
     aside.className = 'dr-catalog-sidebar';
     aside.setAttribute('aria-label', 'Разделы каталога');
     aside.innerHTML = `<h3>Разделы</h3><label class="dr-catalog-mobile-category">Категория<select data-catalog-category>${categories.map(category => `<option value="${Number(category.id)}">${escape(category.name)}</option>`).join('')}</select></label>`;
-    // Move the existing filter with its listeners; native cards and category controls stay intact.
-    aside.append(filterElement);
+    const categoryButtons = document.createElement('div');
+    categoryButtons.className = 'element-item custom-category-filter';
+    if (block) {
+      // The existing catalog keeps its native category controls and product cards.
+      aside.append(filterElement);
+    } else {
+      for (const category of categories) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'filter-btn filter-label';
+        button.dataset.category = String(category.id);
+        button.textContent = category.name;
+        categoryButtons.append(button);
+      }
+      aside.append(categoryButtons);
+    }
     const content = document.createElement('div');
     content.className = 'dr-catalog-content';
-    content.innerHTML = '<div class="dr-catalog-search"><label for="dr-catalog-query" data-catalog-scope>Поиск в разделе</label><div class="dr-catalog-search-field"><input id="dr-catalog-query" type="search" placeholder="Что постирать?" autocomplete="off"><button type="button" data-catalog-clear aria-label="Очистить поиск" hidden>×</button></div><p data-catalog-count role="status" aria-live="polite" aria-atomic="true"></p></div>';
+    content.innerHTML = '<div class="dr-catalog-search"><label for="dr-catalog-query">Поиск по всему каталогу</label><div class="dr-catalog-search-field"><input id="dr-catalog-query" type="search" placeholder="Что постирать?" autocomplete="off"><button type="button" data-catalog-clear aria-label="Очистить поиск" hidden>×</button></div><p data-catalog-count role="status" aria-live="polite" aria-atomic="true"></p></div>';
+    const results = document.createElement('div');
+    results.className = 'dr-catalog-grid';
+    results.hidden = true;
     const empty = document.createElement('div');
     empty.className = 'dr-catalog-empty';
     empty.hidden = true;
     empty.innerHTML = '<p>По вашему запросу ничего не найдено</p><button type="button" data-catalog-reset>Сбросить поиск</button>';
-    content.append(block, empty);
+    if (block) content.append(block);
+    content.append(results, empty);
     layout.append(aside, content);
     shell.append(header, layout);
+    if (serviceCategory) {
+      const hero = [...main.querySelectorAll('[data-airo-hero-variant], .airo-hero')].at(-1)
+        || main.querySelector('h1')?.closest('.b_block');
+      if (hero?.parentElement === main) hero.after(shell);
+      else if (main.querySelector('footer')) main.querySelector('footer').before(shell);
+      else main.append(shell);
+    }
     const input = content.querySelector('input');
     const select = aside.querySelector('select');
     const clear = content.querySelector('[data-catalog-clear]');
     const count = content.querySelector('[data-catalog-count]');
-    const scope = content.querySelector('[data-catalog-scope]');
-    const buttons = [...filter.querySelectorAll('.filter-btn')];
+    const buttons = [...(block ? filter : categoryButtons).querySelectorAll('.filter-btn')];
     for (const button of buttons) {
+      if (!block) continue;
       button.setAttribute('role', 'button');
       button.tabIndex = 0;
       button.addEventListener('keydown', event => {
@@ -1170,33 +1216,38 @@
       });
     }
     let scheduled = false;
+    let renderedResults = null;
     function refresh() {
       scheduled = false;
-      const panel = [...block.querySelectorAll('[role="tabpanel"][data-tab-uid]')].find(panel => !panel.hidden);
-      if (!panel) return;
-      const category = categories.find(category => String(category.id) === panel.dataset.tabUid);
-      if (!category) return;
+      const panel = block && [...block.querySelectorAll('[role="tabpanel"][data-tab-uid]')].find(panel => !panel.hidden);
+      if (panel) categoryId = Number(panel.dataset.tabUid);
       const query = normalizeCatalogQuery(input.value);
-      let visible = 0;
-      const cards = [...panel.querySelectorAll('[data-product-item]')];
-      for (const card of cards) {
-        const product = products.get(card.dataset.itemId);
-        const matched = !query || Boolean(product && catalogMatches(product, query));
-        card.classList.toggle('dr-search-hidden', !matched);
-        if (matched) visible++;
+      const showResults = Boolean(query) || !block;
+      results.hidden = !showResults;
+      if (block) block.classList.toggle('dr-catalog-native-hidden', showResults);
+      let visible = panel?.querySelectorAll('[data-product-item]').length || 0;
+      if (showResults) {
+        const matches = options.products.filter(product => query ? catalogMatches(product, query) : product.categories.includes(categoryId));
+        const resultKey = matches.map(product => product.id).join(',');
+        if (renderedResults !== resultKey) {
+          results.replaceChildren(...matches.map(catalogCard));
+          renderedResults = resultKey;
+        }
+        visible = matches.length;
       }
-      select.value = String(category.id);
+      const category = categories.find(category => category.id === categoryId);
+      if (category) select.value = String(category.id);
       for (const button of buttons) {
-        const active = normalizeCatalogQuery(button.querySelector('.filter-label')?.textContent) === normalizeCatalogQuery(category.name);
+        const active = block
+          ? normalizeCatalogQuery(button.querySelector('.filter-label')?.textContent) === normalizeCatalogQuery(category?.name)
+          : Number(button.dataset.category) === categoryId;
         button.classList.toggle('active-filter', active);
         button.setAttribute('aria-pressed', String(active));
       }
-      const label = `Поиск в разделе «${category.name}»`;
-      if (scope.textContent !== label) scope.textContent = label;
       const summary = `Найдено услуг: ${visible}`;
       if (count.textContent !== summary) count.textContent = summary;
       clear.hidden = !input.value;
-      empty.hidden = !query || visible > 0 || !cards.length;
+      empty.hidden = !query || visible > 0;
     }
     function scheduleRefresh() {
       if (!scheduled) { scheduled = true; requestAnimationFrame(refresh); }
@@ -1205,15 +1256,24 @@
     input.addEventListener('input', refresh);
     clear.addEventListener('click', resetSearch);
     empty.querySelector('button').addEventListener('click', resetSearch);
-    filter.addEventListener('click', scheduleRefresh);
-    select.addEventListener('change', () => {
-      const category = categories.find(category => String(category.id) === select.value);
-      const native = [...block.querySelectorAll('.tab-wrap')].find(tab => normalizeCatalogQuery(tab.querySelector('.tab-label')?.textContent) === normalizeCatalogQuery(category?.name));
-      (native?.querySelector('a.tab') || native)?.click();
+    if (block) filter.addEventListener('click', event => {
+      if (event.target.closest('.filter-btn')) input.value = '';
       scheduleRefresh();
     });
-    // Variant changes can rerender a native card. Filter it again without changing its selected variant.
-    new MutationObserver(scheduleRefresh).observe(block, {childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'aria-selected']});
+    function chooseCategory(id) {
+      const category = categories.find(category => category.id === Number(id));
+      if (!category) return;
+      input.value = '';
+      categoryId = category.id;
+      if (block) {
+        const native = [...block.querySelectorAll('.tab-wrap')].find(tab => normalizeCatalogQuery(tab.querySelector('.tab-label')?.textContent) === normalizeCatalogQuery(category.name));
+        (native?.querySelector('a.tab') || native)?.click();
+      }
+      scheduleRefresh();
+    }
+    select.addEventListener('change', () => chooseCategory(select.value));
+    if (!block) categoryButtons.addEventListener('click', event => chooseCategory(event.target.closest('[data-category]')?.dataset.category));
+    if (block) new MutationObserver(scheduleRefresh).observe(block, {childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'aria-selected']});
     const resize = () => {
       const zoom = Number(window.getComputedStyle(document.body).zoom);
       const nativeZoom = Number.isFinite(zoom) && zoom > 0 ? zoom : 1;
@@ -1241,7 +1301,7 @@
 
   async function init() {
     document.body?.classList.add('dr-unified');
-    if (['/', '/order', '/techno_order'].includes(pagePath)) document.body?.classList.add('dr-catalog-page');
+    if (document.body?.dataset.catalogCategory || ['/', '/order', '/techno_order'].includes(pagePath)) document.body?.classList.add('dr-catalog-page');
     if (pagePath === '/' && location.hash === '#price') {
       const target = new URL(location.href);
       target.hash = 'catalog';

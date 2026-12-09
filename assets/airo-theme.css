@@ -49,9 +49,9 @@ body.airo-theme .airo-hero .element-item{margin-top:0!important;margin-bottom:0!
 body.airo-theme .airo-hero .element-content{padding:0!important}
 body.airo-theme .airo-hero .element-text [style*="font-weight"]{font-weight:400!important}
 body.airo-theme .airo-hero .buttons-holder{margin-top:10px!important}
-body.airo-theme .airo-footer{background:#191919!important;color:#fff!important;--currentColor:#fff!important;--darkText:#fff!important;--textColor:#fff!important;margin-bottom:0!important;border-radius:32px 32px 0 0!important}
-body.airo-theme .airo-footer:nth-of-type(n){background:#191919!important}
-body.airo-theme .airo-footer .element-text,body.airo-theme .airo-footer .element-text a{color:#fff!important}
+body.airo-theme .airo-footer{background:#edf5f6!important;color:var(--airo-text)!important;--currentColor:var(--airo-text)!important;--darkText:var(--airo-text)!important;--textColor:var(--airo-text)!important;margin-bottom:0!important;border-radius:32px 32px 0 0!important}
+body.airo-theme .airo-footer:nth-of-type(n){background:#edf5f6!important}
+body.airo-theme .airo-footer .element-text,body.airo-theme .airo-footer .element-text a{color:var(--airo-text)!important}
 body.airo-theme .airo-footer .component-bg{opacity:.08!important}
 @media(min-width:1100px){.airo-header .airo-navigation{display:block;position:static;box-shadow:none;padding:0;background:none;width:auto;order:1;margin-left:22px}.airo-header .airo-header-right{order:2}.airo-header .airo-navigation>ul{display:flex;gap:20px}.airo-header .airo-navigation>ul>li{margin:0}.airo-header .airo-navigation>ul>li>a,.airo-header .airo-navigation>ul>li>details>summary{font-size:14px;white-space:nowrap}.airo-header .airo-navigation>ul>li:nth-child(n+5){display:none}.airo-header .airo-navigation details>ul{position:absolute;z-index:90;background:#fff;box-shadow:0 10px 30px #1919191a;padding:24px;border-radius:20px;max-height:70vh;overflow:auto}.airo-header .airo-menu-toggle{display:none}.airo-header .airo-city{display:none}.airo-header .airo-phone{font-size:15px}.airo-header .airo-logo img{width:145px}}
 @media(max-width:767px){
@@ -114,7 +114,7 @@ html body.airo-theme .airo-hero .airo-hero-accent{color:#0098c3!important}
 @media(max-width:767px){html body.airo-theme .airo-hero h2.element-text{font:400 17px/1.45 'Golos Text',Arial,sans-serif!important}}
 html body.airo-theme .airo-section .layout-type-tabs .tab-wrap.active .tab,html body.airo-theme .airo-section .layout-type-tabs .tab.active{background:#1f6f7a!important;color:#fff!important;--tabColor:#1f6f7a!important;--tabContrast:#fff!important}
 html body.airo-theme .airo-section .layout-type-tabs .tab-wrap.active .tab-label,html body.airo-theme .airo-section .layout-type-tabs .tab.active .tab-label{color:#fff!important}
-html body.airo-theme .airo-footer .element-text,html body.airo-theme .airo-footer .apply-text-style{color:#fff!important}
+html body.airo-theme .airo-footer .element-text,html body.airo-theme .airo-footer .apply-text-style{color:var(--airo-text)!important}
 /* Native CTA overlays use z-index:1000. Keep navigation above panels, below the native modal layer (3000). */
 html body.airo-theme .airo-header{z-index:2000}
 html body.airo-theme .airo-header .airo-navigation{z-index:1}
@@ -146,14 +146,14 @@ html body.airo-theme .airo-section{isolation:isolate;position:relative;z-index:0
 }
 /* Call-tracking can wrap phone digits in inline fading spans after page load. */
 html body.airo-theme .airo-header .airo-phone *{opacity:1!important}
-html body.airo-theme .airo-footer a[href^="tel:"],html body.airo-theme .airo-footer a[href^="tel:"] *{color:#fff!important;opacity:1!important}
-html body.airo-theme .airo-footer .component-menu .menu-item-text,html body.airo-theme .airo-footer .component-menu .menu-item-text *{color:#f7fbfc!important}
-html body.airo-theme .airo-footer .component-menu-list--nested{background:#242424!important;--currentColor:#f7fbfc!important;--menuItemColor:#f7fbfc!important}
+html body.airo-theme .airo-footer a[href^="tel:"],html body.airo-theme .airo-footer a[href^="tel:"] *{color:var(--airo-text)!important;opacity:1!important}
+html body.airo-theme .airo-footer .component-menu .menu-item-text,html body.airo-theme .airo-footer .component-menu .menu-item-text *{color:var(--airo-text)!important}
+html body.airo-theme .airo-footer .component-menu-list--nested{background:#fff!important;--currentColor:var(--airo-text)!important;--menuItemColor:var(--airo-text)!important}
 html body.airo-theme .airo-footer .component-menu .folder-arrow{fill:currentColor!important}
-html body.airo-theme .airo-footer .component-icon{color:#f7fbfc!important;--iconColor:#f7fbfc!important}
+html body.airo-theme .airo-footer .component-icon{color:var(--airo-text)!important;--iconColor:var(--airo-text)!important}
 html body.airo-theme .airo-footer .component-icon .icon{fill:currentColor!important}
-html body.airo-theme .airo-footer .component-logo-img{filter:brightness(0) invert(1)}
-html body.airo-theme .airo-section.airo-footer .element-text a[href^="tel:"],html body.airo-theme .airo-section.airo-footer .element-text a[href^="tel:"] *{color:#fff!important;opacity:1!important}
+html body.airo-theme .airo-footer .component-logo-img{filter:none}
+html body.airo-theme .airo-section.airo-footer .element-text a[href^="tel:"],html body.airo-theme .airo-section.airo-footer .element-text a[href^="tel:"] *{color:var(--airo-text)!important;opacity:1!important}
 /* Brand corrections: our own chrome, forms, focus and cookies; provider frames stay independent. */
 html body.airo-theme :is(.cookies-wrap,.modal-list) a{color:#1f6f7a!important}
 html body.airo-theme :is(.cookies-wrap,.modal-list) a:hover{color:#46828a!important}
@@ -182,11 +182,11 @@ html body.airo-theme .airo-reviews-section .airo-review-has-widget .airo-review-
 html body.airo-theme .airo-header .airo-navigation details details>ul{position:static!important;box-shadow:none!important;background:transparent!important;padding:0 0 0 14px!important;margin:12px 0 0!important;max-height:none!important;width:auto!important;overflow:visible!important}
 html body.airo-theme .airo-header .airo-navigation details details a{white-space:normal}
 html body.airo-theme .airo-native-pages-menu{display:none!important}
-.airo-all-pages{width:100%;margin:24px auto 0;max-width:1168px;font-family:'Golos Text',Arial,sans-serif;color:#fff}
-.airo-all-pages>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;min-height:48px;list-style:none;padding:12px 0;border-top:1px solid #ffffff30;font-weight:500}
+.airo-all-pages{width:100%;margin:24px auto 0;max-width:1168px;font-family:'Golos Text',Arial,sans-serif;color:var(--airo-text)}
+.airo-all-pages>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;min-height:48px;list-style:none;padding:12px 0;border-top:1px solid #cadcde;font-weight:500}
 .airo-all-pages>summary::-webkit-details-marker{display:none}
 .airo-all-pages ul{list-style:none;padding:20px 0 0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
-.airo-all-pages a{display:block;color:#fff!important;line-height:1.5;padding:8px 0;text-decoration:none}
+.airo-all-pages a{display:block;color:var(--airo-primary)!important;line-height:1.5;padding:8px 0;text-decoration:none}
 .airo-all-pages a:hover{text-decoration:underline}
 .airo-all-pages :focus-visible{outline:3px solid #0098c3;outline-offset:3px}
 @media(min-width:1100px){.airo-header .airo-navigation>ul>li>details{position:relative}.airo-header .airo-navigation>ul>li>details>ul{width:min(700px,calc(100vw - 48px));max-width:calc(100vw - 48px);left:0;top:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}.airo-header .airo-navigation>ul>li>details:not([open])>ul{display:none}}

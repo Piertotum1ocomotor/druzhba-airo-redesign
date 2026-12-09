@@ -2,6 +2,15 @@
 (() => {
   'use strict';
   const base = '/druzhba-airo-redesign';
+  const version = new URL(document.currentScript?.src || location.href).searchParams.get('v') || '';
+  const serviceCategories = {
+    '/carpets': 977601, '/carpets_stirka': 977601, '/chistka-kovrov': 977601,
+    '/himchistka-kovrov': 977601, '/professionalnaya-chistka-kovrov': 977601,
+    '/outerwear': 409298, '/outerwear_new': 409298, '/outerwear_vivoz': 409298,
+    '/himchistka-verhney-odezhdy': 409298, '/himchistka-verhney-odezhdy-s-vyvozom': 409298,
+    '/clothes': 409299, '/footwear': 1005647, '/home': 1005639, '/dom': 1005639,
+    '/shtori': 1005639, '/puh-pero': 1005637, '/himchistka-mebeli': 1005641,
+  };
   const start = () => {
     document.body.classList.add('airo-theme');
     // Keep the native body zoom for the catalog, and compensate text/targets only in our shell.
@@ -20,6 +29,14 @@
     if (!main) return;
     let pageCatalog = [];
     const localPath = location.pathname.slice(base.length).replace(/index\.html$/, '').replace(/\/$/, '') || '/';
+    const catalogCategory = localPath.startsWith('/outerwear/') ? 409298 : serviceCategories[localPath];
+    if (catalogCategory) {
+      document.body.dataset.catalogCategory = String(catalogCategory);
+      const entry = document.createElement('script');
+      entry.type = 'module';
+      entry.src = `${base}/_s/druzhba-preview-entry.mjs?v=${encodeURIComponent(version)}`;
+      document.head.append(entry);
+    }
     const anchor = name => document.getElementById(name) || [...document.querySelectorAll('a[name]')].find(el => el.getAttribute('name') === name);
     const targetFor = name => {
       if (anchor(name)) return {hash:name, element:anchor(name)};
@@ -41,6 +58,12 @@
           link.setAttribute('href',base+url.pathname+url.search+url.hash);url=new URL(link.getAttribute('href'),location.href);
         }
         const name=url.hash.slice(1), path=url.pathname.slice(base.length).replace(/index\.html$/,'').replace(/\/$/,'') || '/';
+        if (catalogCategory && anchor('catalog') && url.origin === location.origin
+            && (name === 'catalog' || name === 'price') && (path === '/' || path === localPath)
+            && link.closest('.airo-navigation') && link.textContent.trim() === 'Цены') {
+          link.setAttribute('href', '#catalog');
+          continue;
+        }
         if (url.origin!==location.origin || path!==localPath || !anchorFallback[name]) continue;
         const target=targetFor(name);
         const href=target ? '#'+target.hash : '/druzhba-airo-redesign/#'+anchorFallback[name];
@@ -62,7 +85,7 @@
     const restoreInitialAnchor = () => {
       const name=pendingAnchorName || location.hash.slice(1);
       if (initialAnchorHandled || !anchorFallback[name] || !window.flexbe_cli?.isInited) return;
-      if (['/','/order','/techno_order'].includes(localPath) && ['price','catalog'].includes(name) && !document.querySelector('.dr-catalog-shell')) return;
+      if ((catalogCategory || ['/','/order','/techno_order'].includes(localPath)) && ['price','catalog'].includes(name) && !document.querySelector('.dr-catalog-shell')) return;
       const target=targetFor(name);initialAnchorHandled=true;
       if(target){stableAnchorName=target.hash;settleAnchor();}
       else if(localPath!=='/')location.replace('/druzhba-airo-redesign/#'+anchorFallback[name]);
@@ -100,13 +123,12 @@
     };
     const installPageLinks = () => {
       if(!pageCatalog.length)return;
-      const details=[...document.querySelectorAll('.airo-navigation details')].find(el=>el.querySelector(':scope > summary')?.textContent.trim()==='Верхняя одежда');
-      const list=details?.querySelector(':scope > ul');
-      if(list)for(const page of pageCatalog.filter(page=>page.path.startsWith('/outerwear/'))){
-        if([...list.querySelectorAll('a[href]')].some(a=>new URL(a.href).pathname===base+page.path))continue;
-        const li=document.createElement('li'),a=document.createElement('a');a.href=base+page.path;a.textContent=page.label;li.append(a);list.append(li);
-      }
       for(const footer of main.querySelectorAll('.airo-footer')){
+        const hiddenOn = footer.getAttribute('data-hidden');
+        if (hiddenOn === 'desktop' || hiddenOn === 'mobile') {
+          const wrapper = footer.parentElement?.closest(`[data-hidden="${hiddenOn === 'desktop' ? 'mobile' : 'desktop'}"]`);
+          if (wrapper && main.contains(wrapper)) wrapper.after(footer);
+        }
         if(footer.querySelector('.airo-all-pages'))continue;
         const group=document.createElement('details');group.className='airo-all-pages';
         const summary=document.createElement('summary');summary.textContent='Страницы химчистки';const ul=document.createElement('ul');
@@ -358,9 +380,15 @@
         for (const el of [list,...list.querySelectorAll('*')]) {el.removeAttribute('class');el.removeAttribute('style');}
         list.querySelectorAll('svg').forEach(el=>el.remove());
         for (const folder of list.querySelectorAll('li')) {
+          if (!list.contains(folder)) continue;
           const nested = [...folder.children].find(el=>el.tagName==='UL');
           const a = [...folder.children].find(el=>el.tagName==='A');
           if(nested && a && !a.hasAttribute('href')) {
+            if (a.textContent.trim() === 'Верхняя одежда') {
+              a.href = `${base}/outerwear/`;
+              nested.remove();
+              continue;
+            }
             const details=document.createElement('details'),summary=document.createElement('summary');
             summary.textContent=a.textContent.trim();details.append(summary,nested);a.replaceWith(details);
           }
@@ -378,7 +406,6 @@
     // Catalog hydration may move the native PRODUCTS block into its filter shell.
     const protect=()=>{for(const header of main.querySelectorAll('[data-b-id="HEADER"],.header-area'))header.classList.add('airo-native-header');annotate();document.querySelectorAll('.dr-catalog-shell').forEach(el=>el.classList.remove('airo-section','airo-cards-section'));installPageLinks();normalizeLinks();restoreInitialAnchor();};
     protect();new MutationObserver(protect).observe(main,{childList:true,subtree:true});
-    const version=new URL(document.currentScript?.src || location.href).searchParams.get('v') || '';
     fetch('/druzhba-airo-redesign/_s/druzhba-pages.json?v='+encodeURIComponent(version),{cache:'no-store'}).then(response=>response.ok?response.json():[]).then(pages=>{pageCatalog=pages;protect();}).catch(()=>{});
     window.addEventListener('hashchange',()=>{
       const name=location.hash.slice(1);
