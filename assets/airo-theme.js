@@ -27,6 +27,48 @@
     new MutationObserver(syncScale).observe(document.body, {attributes:true,attributeFilter:['style','class']});
     const main = document.querySelector('.container-list');
     if (!main) return;
+    const telegramControls = 'a[href*="t.me/" i], a[href*="telegram.me/" i], a[href*="telegram.dog/" i], a[href^="tg:" i], .multi-calc__tg-btn';
+    function brandTelegramLink(link) {
+      if (link.closest('.airo-qr-link')) return;
+      let target;
+      try { target = new URL(link.getAttribute('href') || '#', location.href); } catch { return; }
+      const host = target.hostname.replace(/^www\./, '');
+      if (target.protocol !== 'tg:' && !['t.me', 'telegram.me', 'telegram.dog'].includes(host)
+          && !link.matches('.multi-calc__tg-btn')) return;
+      const button = link.closest('.component-button');
+      const social = link.matches('.social-container') && link.querySelector('.social');
+      const holder = button || social || link;
+      if (holder.querySelector(':scope > .airo-telegram-mark')) return;
+
+      const mark = document.createElement('img');
+      mark.className = 'airo-telegram-mark';
+      mark.src = `${base}/assets/telegram-logo.svg`;
+      mark.alt = '';
+      mark.width = 24;
+      mark.height = 24;
+      if (button) {
+        button.classList.add('airo-telegram-button');
+        button.insertBefore(mark, button.querySelector(':scope > .btn-text'));
+      } else if (social) {
+        social.classList.add('airo-telegram-social');
+        social.append(mark);
+      } else {
+        link.classList.add('airo-telegram-link');
+        link.prepend(mark);
+      }
+    }
+
+    const brandTelegramIn = root => {
+      if (root.matches(telegramControls)) brandTelegramLink(root);
+      root.querySelectorAll(telegramControls).forEach(brandTelegramLink);
+    };
+    brandTelegramIn(document.body);
+    new MutationObserver(records => {
+      for (const record of records) {
+        if (record.type === 'attributes' && record.target.matches(telegramControls)) brandTelegramLink(record.target);
+        for (const node of record.addedNodes) if (node.nodeType === Node.ELEMENT_NODE) brandTelegramIn(node);
+      }
+    }).observe(document.body, {subtree: true, childList: true, attributes: true, attributeFilter: ['href']});
     let pageCatalog = [];
     const localPath = location.pathname.slice(base.length).replace(/index\.html$/, '').replace(/\/$/, '') || '/';
     const catalogCategory = localPath.startsWith('/outerwear/') ? 409298 : serviceCategories[localPath];
