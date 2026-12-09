@@ -573,12 +573,24 @@ html body.airo-theme .airo-section.airo-carpet-hero > .main-area h1.element-text
   word-break: normal !important;
   hyphens: none !important;
 }
+@media (min-width: 768px) and (max-width: 1099px) {
+  html body.airo-theme .airo-home-hero > .main-area .content-zone:has(h1) { container-type: inline-size; }
+  html body.airo-theme .airo-section.airo-home-hero > .main-area h1.element-text {
+    font-size: clamp(28px, 8.5cqi, 48px) !important;
+    line-height: 1.12 !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+  }
+}
 html body.airo-theme .airo-carpet-steps .airo-turnaround,
 html body.airo-theme .airo-carpet-steps .airo-turnaround :is(span, strong) {
   color: #2b2b2b !important;
 }
 
-/* The legacy step badges were absolutely positioned over their titles. */
+/* The step numbers and photographs retain their own rows without decorative arrows. */
+html body.airo-theme .airo-carpet-steps .airo-card > .elements-list > [data-e-id="icon01"]:has([data-img-url*="/arrow-big-right-filled.svg"]) {
+  display: none !important;
+}
 html body.airo-theme .airo-carpet-steps .airo-card > .elements-list > [data-e-id="icon01"] {
   position: relative !important; inset: auto !important; transform: none !important; translate: none !important;
   width: 44px !important; max-width: 44px !important; height: 44px !important; padding: 0 !important; margin: 0 !important;
@@ -589,6 +601,39 @@ html body.airo-theme .airo-carpet-steps .airo-card > .elements-list > [data-e-id
 }
 html body.airo-theme .airo-carpet-steps .airo-card > .elements-list > [data-e-id="icon01"] .component-icon {
   width: 100% !important; height: 100% !important; max-width: 100% !important; max-height: 100% !important;
+}
+.airo-carpet-steps [data-e-id="icon01"]:has([data-img-url$="/numbers/1.svg#icon"]) { --airo-step-image: url('../_s/images/svg/numbers/1.svg'); }
+.airo-carpet-steps [data-e-id="icon01"]:has([data-img-url$="/numbers/2.svg#icon"]) { --airo-step-image: url('../_s/images/svg/numbers/2.svg'); }
+.airo-carpet-steps [data-e-id="icon01"]:has([data-img-url$="/numbers/3.svg#icon"]) { --airo-step-image: url('../_s/images/svg/numbers/3.svg'); }
+.airo-carpet-steps [data-e-id="icon01"]:has([data-img-url*="/numbers/"])::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--airo-primary);
+  -webkit-mask: var(--airo-step-image) center / contain no-repeat;
+  mask: var(--airo-step-image) center / contain no-repeat;
+}
+.airo-carpet-steps [data-e-id="icon01"] [data-img-url*="/numbers/"] { visibility: hidden !important; }
+html body.airo-theme .airo-carpet-steps .airo-card > .elements-list > [data-e-id="text01"]:has(+ [data-e-id="media01"]) {
+  padding-block: 0 !important;
+}
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 768px) {
+    html body.airo-theme .airo-section.airo-carpet-steps .airo-card {
+      display: grid !important;
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+      row-gap: 12px;
+      align-self: stretch !important;
+    }
+    html body.airo-theme .airo-section.airo-carpet-steps .airo-card > .elements-list {
+      display: grid !important;
+      grid-row: 1 / -1;
+      grid-template-rows: subgrid;
+      align-items: start !important;
+      row-gap: 12px !important;
+    }
+  }
 }
 
 /* Widen the fields without changing native form elements, validation or sections. */
@@ -612,11 +657,15 @@ html body.airo-theme .airo-section.airo-service-form form.component-form {
 html body.airo-theme .airo-section.airo-service-form .content-zone[data-id="652300"] {
   --zonePadding: clamp(12px, 1.5vw, 22px) !important;
 }
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
+  html body.airo-theme .airo-service-form:not(.airo-delivery-form) > .main-area .content-zone:has(h1) {
+    container-type: inline-size;
+  }
   html body.airo-theme .airo-service-form:not(.airo-delivery-form) > .main-area h1.element-text {
-    font-size: min(3.5vw, 48px) !important;
+    font-size: clamp(27px, 10cqi, 48px) !important;
     line-height: 1.12 !important;
     overflow-wrap: normal !important;
+    word-break: normal !important;
   }
 }
 @media (max-width: 1023px) {
