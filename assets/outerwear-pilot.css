@@ -2,50 +2,80 @@
   display: none !important;
 }
 
-.dr-catalog-feature > .dr-catalog-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+html body.airo-theme [data-outerwear-lead] .layout-type-column:has(form.component-form) {
+  max-width: 820px !important;
 }
 
-body.dr-catalog-page .dr-catalog-feature .dr-catalog-header h2 {
-  margin: 0;
+html body.airo-theme [data-outerwear-lead] .element-text.text-style-subtitle {
+  color: var(--airo-text) !important;
+  font-size: clamp(24px, 3vw, 36px) !important;
+  font-weight: 600 !important;
+  line-height: 1.17 !important;
 }
 
-.dr-catalog-feature .dr-catalog-header button {
-  flex-shrink: 0;
+html body.airo-theme [data-outerwear-lead] form.component-form {
+  width: 100% !important;
+  max-width: 700px !important;
 }
 
-@media (min-width: 768px) {
-  .dr-catalog-feature > .dr-catalog-card {
-    display: grid;
-    grid-template-columns: minmax(0, 360px) minmax(0, 320px);
-    align-content: center;
-    align-items: center;
-    justify-content: center;
-    gap: 12px 28px;
-    padding: 24px;
-  }
+html body.airo-theme [data-outerwear-lead] .form-fields {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px !important;
+}
 
-  .dr-catalog-feature .dr-catalog-card img {
-    grid-row: span 3;
-    height: 176px;
-    aspect-ratio: auto;
-  }
+html body.airo-theme [data-outerwear-lead] .form-field {
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
 
-  .dr-catalog-feature .dr-catalog-card h3 {
-    font-size: 23px;
-  }
+html body.airo-theme [data-outerwear-lead] .form-field-title {
+  position: static !important;
+  padding: 0 0 8px !important;
+  color: var(--airo-text) !important;
+  font: 500 15px/1.4 var(--dr-font) !important;
+}
 
-  .dr-catalog-feature .dr-catalog-card .dr-primary {
-    width: fit-content;
-  }
+html body.airo-theme [data-outerwear-lead] .component-form :is(.form-field-text__input, .select-outer, .dropdown-select) {
+  min-height: 54px !important;
+  height: auto !important;
+  max-height: none !important;
+  border-radius: 14px !important;
+}
+
+html body.airo-theme [data-outerwear-lead] :is(.form-field-text__input, .dropdown-select) {
+  padding-block: 12px !important;
+  border: 1px solid #d9dce2 !important;
+  background: #fff !important;
+  color: var(--airo-text) !important;
+}
+
+html body.airo-theme [data-outerwear-lead] .dropdown-select__content {
+  padding-block: 0 !important;
+}
+
+html body.airo-theme [data-outerwear-lead] .dropdown-select:focus-visible {
+  outline: 3px solid var(--airo-primary);
+  outline-offset: 3px;
+}
+
+html body.airo-theme [data-outerwear-lead] .policy-data-warning__name {
+  color: var(--airo-muted);
+  font: 400 14px/1.5 var(--dr-font);
+  opacity: 1;
+}
+
+html body.airo-theme [data-outerwear-lead] .policy-link {
+  color: var(--airo-primary);
+}
+
+html body.airo-theme [data-outerwear-lead] :is(.policy-message, .policy-link, .policy-data-warning__box) {
+  opacity: 1;
 }
 
 @media (max-width: 767px) {
-  .dr-catalog-feature > .dr-catalog-header {
-    align-items: flex-start;
-    flex-direction: column;
+  html body.airo-theme [data-outerwear-lead] .form-fields {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -838,12 +838,6 @@
       returnToCart = Boolean(reviewDialog?.open);
       if (returnToCart) { suppressReviewFocus = true; reviewDialog.close(); }
       if (returnToCart && !selection.service) { requestedService = null; requestedVariant = null; search = ''; }
-      if (selection.all) {
-        activeCategory = '';
-        requestedService = null;
-        requestedVariant = null;
-        search = '';
-      }
       const category = options.categories.find(category => String(category.id) === String(categoryId));
       if (category) {
         activeCategory = String(category.id);
@@ -868,7 +862,7 @@
         }
         renderProducts();
       }
-      if (category || selection.all) selector.querySelector('.dr-products').scrollTop = 0;
+      if (category) selector.querySelector('.dr-products').scrollTop = 0;
       await window.flexbe_cli.events.trigger('ui_cart_close');
       if (!selectorContext) return; // Back/close may have won while the native close hook was pending.
       if (selectorContext && !window.flexbe_cli?.scroll?.locked && window.flexbe_cli?.scroll?.lock) {
@@ -877,7 +871,7 @@
       if (!selector.open) selector.showModal();
       updateSummary();
       selector.querySelector('[data-search]').focus({preventScroll: true});
-      if (category || selection.all) selector.querySelector(`[data-category="${category?.id ?? ''}"]`)?.scrollIntoView({block: 'nearest', inline: 'nearest'});
+      if (category) selector.querySelector(`[data-category="${category.id}"]`)?.scrollIntoView({block: 'nearest', inline: 'nearest'});
       if (selectorContext) restoreSelectorViewport(selectorContext, false);
       if (entryStatus) entryStatus.hidden = true;
     } catch (_) {
@@ -1160,27 +1154,6 @@
     return card;
   }
 
-  function installFeaturedCatalog(source, product) {
-    const shell = document.createElement('section');
-    shell.id = 'catalog';
-    shell.className = 'dr-catalog-shell dr-catalog-feature';
-    const header = document.createElement('header');
-    header.className = 'dr-catalog-header';
-    const heading = document.createElement('h2');
-    heading.textContent = source.querySelector('.text-style-title')?.textContent.trim() || 'Каталог';
-    const all = document.createElement('button');
-    all.type = 'button';
-    all.className = 'dr-secondary';
-    all.textContent = 'Все услуги';
-    all.addEventListener('click', () => openSelector(null, undefined, {all: true, focus: all}));
-    header.append(heading, all);
-    shell.append(header, catalogCard(product));
-    source.querySelector(':scope > a[name="price"]')?.remove();
-    source.before(shell);
-    for (const link of document.querySelectorAll('a[href="#price"]')) link.setAttribute('href', '#catalog');
-    source.hidden = true;
-  }
-
   function installCatalog() {
     if (!document.body.classList.contains('dr-catalog-page') || document.querySelector('.dr-catalog-shell')) return;
     const main = document.querySelector('.container-list');
@@ -1188,22 +1161,20 @@
     const featuredSource = main?.querySelector('[data-b-id="PRODUCTS"][data-catalog-service]');
     const featuredProduct = featuredSource && options.products.find(product =>
       product.id === Number(featuredSource.dataset.catalogService) && product.categories.includes(serviceCategory));
-    if (featuredProduct) {
-      installFeaturedCatalog(featuredSource, featuredProduct);
-      return;
-    }
     const filter = document.querySelector('.custom-category-filter');
     const block = serviceCategory ? null : main?.querySelector('[data-b-id="PRODUCTS"]');
     const shell = serviceCategory ? document.createElement('section') : filter?.closest('.b_block');
     const filterElement = filter?.closest('.element-item');
     if (!main || !shell || (!serviceCategory && (!block || !filterElement))) return;
-    const categories = options.categories;
+    const categories = featuredProduct ? [{id: 0, name: 'Все услуги'}, ...options.categories] : options.categories;
     let categoryId = serviceCategory;
     if (serviceCategory) shell.id = 'catalog';
     shell.classList.add('dr-catalog-shell');
     const header = document.createElement('header');
     header.className = 'dr-catalog-header';
     header.innerHTML = '<h2>Каталог</h2><p>Выберите вещи и добавьте их в корзину</p>';
+    const sourceTitle = featuredProduct && featuredSource.querySelector('.text-style-title')?.textContent.trim();
+    if (sourceTitle) header.querySelector('p').textContent = sourceTitle;
     const layout = document.createElement('div');
     layout.className = 'dr-catalog-layout';
     const aside = document.createElement('aside');
@@ -1240,7 +1211,12 @@
     content.append(results, empty);
     layout.append(aside, content);
     shell.append(header, layout);
-    if (serviceCategory) {
+    if (featuredProduct) {
+      featuredSource.querySelector(':scope > a[name="price"]')?.remove();
+      featuredSource.before(shell);
+      for (const link of document.querySelectorAll('a[href="#price"]')) link.setAttribute('href', '#catalog');
+      featuredSource.hidden = true;
+    } else if (serviceCategory) {
       const hero = [...main.querySelectorAll('[data-airo-hero-variant], .airo-hero')].at(-1)
         || main.querySelector('h1')?.closest('.b_block');
       if (hero?.parentElement === main) hero.after(shell);
@@ -1272,7 +1248,9 @@
       if (block) block.classList.toggle('dr-catalog-native-hidden', showResults);
       let visible = panel?.querySelectorAll('[data-product-item]').length || 0;
       if (showResults) {
-        const matches = options.products.filter(product => query ? catalogMatches(product, query) : product.categories.includes(categoryId));
+        const matches = options.products.filter(product => query ? catalogMatches(product, query) : !categoryId || product.categories.includes(categoryId));
+        const featuredIndex = featuredProduct ? matches.indexOf(featuredProduct) : -1;
+        if (featuredIndex > 0) matches.unshift(...matches.splice(featuredIndex, 1));
         const resultKey = matches.map(product => product.id).join(',');
         if (renderedResults !== resultKey) {
           results.replaceChildren(...matches.map(catalogCard));
