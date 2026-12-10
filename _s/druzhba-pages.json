@@ -1,1 +1,170 @@
-[{"path": "/carpets/", "label": "Чистка ковров с бесплатной доставкой в Екатеринбурге"}, {"path": "/carpets_stirka/", "label": "Стирка ковров с бесплатной доставкой в Екатеринбурге"}, {"path": "/checkout/", "label": "Оформление заказа"}, {"path": "/chistka-kovrov/", "label": "Чистка ковров с бесплатной доставкой в Екатеринбурге"}, {"path": "/clothes/", "label": "Почистим одежду, которую страшно стирать дома"}, {"path": "/company/", "label": "Дружба - химчистка спецодежды"}, {"path": "/company2/", "label": "Химчистка для организаций в Екатеринбурге по договору"}, {"path": "/delivery_order/", "label": "Оформление заказа"}, {"path": "/footwear/", "label": "Ручная химчистка обуви с доставкой в Екатеринбурге"}, {"path": "/himchistka-kovrov/", "label": "Химчистка ковров в Екатеринбурге"}, {"path": "/himchistka-mebeli/", "label": "Химчистка мебели в Екатеринбурге"}, {"path": "/himchistka-verhney-odezhdy/", "label": "Химчистка верхней одежды с фиксированной ценой и вывозом"}, {"path": "/home/", "label": "Почистим от пятен и пыли, вернем домашнему текстилю свежесть"}, {"path": "/", "label": "Бережная химчистка в Екатеринбурге с доставкой"}, {"path": "/order/", "label": "Каталог услуг химчистки"}, {"path": "/outerwear/himchistka-dlinnogo-puhovika/", "label": "Химчистка длинного пуховика в Екатеринбурге"}, {"path": "/outerwear/himchistka-ekoshuby/", "label": "Химчистка эко шуб в Екатеринбурге"}, {"path": "/outerwear/himchistka-korotkogo-puhovika/", "label": "Химчистка короткого пуховика в Екатеринбурге"}, {"path": "/outerwear/himchistka-legkoy-kurtki/", "label": "Химчистка лёгкой куртки в Екатеринбурге"}, {"path": "/outerwear/himchistka-palto/", "label": "Химчистка пальто"}, {"path": "/outerwear/himchistka-parki/", "label": "Химчистка парки в Екатеринбурге"}, {"path": "/outerwear/himchistka-plashcha-trencha/", "label": "Химчистка плаща и тренча в Екатеринбурге"}, {"path": "/outerwear/himchistka-puhovika-na-sintepone/", "label": "Химчистка пуховика на синтепоне"}, {"path": "/outerwear/himchistka-puhovika-s-mehom/", "label": "Химчистка пуховика с мехом в Екатеринбурге"}, {"path": "/outerwear/himchistka-puhovika-v-ekaterinburge/", "label": "Химчистка пуховика в Екатеринбурге"}, {"path": "/outerwear/himchistka-puhovogo-palto/", "label": "Химчистка пухового пальто в Екатеринбурге"}, {"path": "/outerwear/himchistka-uteplennoy-kurtki/", "label": "Химчистка зимней куртки"}, {"path": "/outerwear/himchistka-zhenskogo-puhovika/", "label": "Химчистка женского пуховика в Екатеринбурге"}, {"path": "/outerwear/himchistka-zimnego-puhovika/", "label": "Химчистка зимнего пуховика в Екатеринбурге"}, {"path": "/outerwear/", "label": "Химчистка верхней одежды с фиксированной ценой и вывозом"}, {"path": "/price/", "label": "Химчистка и стирка с бесплатной доставкой в Екатеринбурге"}, {"path": "/professionalnaya-chistka-kovrov/", "label": "Профессиональная чистка ковров с бесплатной доставкой в Екатеринбурге"}, {"path": "/puh-pero/", "label": "Чистка и реставрация пухо-перьевых подушек с бесплатной доставкой"}, {"path": "/rabota/", "label": "Мы - \"Химчистка-прачечная \"Дружба\""}, {"path": "/rabota-dostavka/", "label": "Работа на личном грузовом автомобиле в Екатеринбурге"}, {"path": "/techno_order/", "label": "Каталог услуг химчистки"}]
+[
+  {
+    "path": "/carpets/",
+    "label": "Чистка ковров с бесплатной доставкой в Екатеринбурге",
+    "catalogCategory": 977601,
+    "catalogLabel": "Чистка ковров"
+  },
+  {
+    "path": "/carpets_stirka/",
+    "label": "Стирка ковров с бесплатной доставкой в Екатеринбурге",
+    "catalogCategory": 977601,
+    "catalogLabel": "Стирка ковров"
+  },
+  {
+    "path": "/checkout/",
+    "label": "Оформление заказа"
+  },
+  {
+    "path": "/chistka-kovrov/",
+    "label": "Чистка ковров с бесплатной доставкой в Екатеринбурге",
+    "catalogCategory": 977601,
+    "catalogLabel": "Чистка ковров на фабрике"
+  },
+  {
+    "path": "/clothes/",
+    "label": "Почистим одежду, которую страшно стирать дома",
+    "catalogCategory": 409299,
+    "catalogLabel": "Химчистка одежды"
+  },
+  {
+    "path": "/company/",
+    "label": "Дружба - химчистка спецодежды"
+  },
+  {
+    "path": "/company2/",
+    "label": "Химчистка для организаций в Екатеринбурге по договору"
+  },
+  {
+    "path": "/delivery_order/",
+    "label": "Оформление заказа"
+  },
+  {
+    "path": "/footwear/",
+    "label": "Ручная химчистка обуви с доставкой в Екатеринбурге",
+    "catalogCategory": 1005647,
+    "catalogLabel": "Химчистка обуви"
+  },
+  {
+    "path": "/himchistka-kovrov/",
+    "label": "Химчистка ковров в Екатеринбурге",
+    "catalogCategory": 977601,
+    "catalogLabel": "Химчистка ковров"
+  },
+  {
+    "path": "/himchistka-mebeli/",
+    "label": "Химчистка мебели в Екатеринбурге",
+    "catalogCategory": 1005641,
+    "catalogLabel": "Химчистка мебели"
+  },
+  {
+    "path": "/himchistka-verhney-odezhdy/",
+    "label": "Химчистка верхней одежды с фиксированной ценой и вывозом",
+    "catalogCategory": 409298,
+    "catalogLabel": "Химчистка верхней одежды с вывозом"
+  },
+  {
+    "path": "/home/",
+    "label": "Почистим от пятен и пыли, вернем домашнему текстилю свежесть",
+    "catalogCategory": 1005639,
+    "catalogLabel": "Химчистка домашнего текстиля"
+  },
+  {
+    "path": "/",
+    "label": "Бережная химчистка в Екатеринбурге с доставкой"
+  },
+  {
+    "path": "/order/",
+    "label": "Каталог услуг химчистки"
+  },
+  {
+    "path": "/outerwear/himchistka-dlinnogo-puhovika/",
+    "label": "Химчистка длинного пуховика в Екатеринбурге"
+  },
+  {
+    "path": "/outerwear/himchistka-ekoshuby/",
+    "label": "Химчистка эко шуб в Екатеринбурге"
+  },
+  {
+    "path": "/outerwear/himchistka-korotkogo-puhovika/",
+    "label": "Химчистка короткого пуховика в Екатеринбурге"
+  },
+  {
+    "path": "/outerwear/himchistka-legkoy-kurtki/",
+    "label": "Химчистка лёгкой куртки в Екатеринбурге"
+  },
+  {
+    "path": "/outerwear/himchistka-palto/",
+    "label": "Химчистка пальто"
+  },
+  {
+    "path": "/outerwear/himchistka-parki/",
+    "label": "Химчистка парки в Екатеринбурге"
+  },
+  {
+    "path": "/outerwear/himchistka-plashcha-trencha/",
+    "label": "Химчистка плаща и тренча в Екатеринбурге"
+  },
+  {
+    "path": "/outerwear/himchistka-puhovika-na-sintepone/",
+    "label": "Химчистка пуховика на синтепоне"
+  },
+  {
+    "path": "/outerwear/himchistka-puhovika-s-mehom/",
+    "label": "Химчистка пуховика с мехом в Екатеринбурге"
+  },
+  {
+    "path": "/outerwear/himchistka-puhovika-v-ekaterinburge/",
+    "label": "Химчистка пуховика в Екатеринбурге"
+  },
+  {
+    "path": "/outerwear/himchistka-puhovogo-palto/",
+    "label": "Химчистка пухового пальто в Екатеринбурге"
+  },
+  {
+    "path": "/outerwear/himchistka-uteplennoy-kurtki/",
+    "label": "Химчистка зимней куртки"
+  },
+  {
+    "path": "/outerwear/himchistka-zhenskogo-puhovika/",
+    "label": "Химчистка женского пуховика в Екатеринбурге"
+  },
+  {
+    "path": "/outerwear/himchistka-zimnego-puhovika/",
+    "label": "Химчистка зимнего пуховика в Екатеринбурге"
+  },
+  {
+    "path": "/outerwear/",
+    "label": "Химчистка верхней одежды с фиксированной ценой и вывозом",
+    "catalogCategory": 409298,
+    "catalogLabel": "Химчистка верхней одежды"
+  },
+  {
+    "path": "/price/",
+    "label": "Химчистка и стирка с бесплатной доставкой в Екатеринбурге"
+  },
+  {
+    "path": "/professionalnaya-chistka-kovrov/",
+    "label": "Профессиональная чистка ковров с бесплатной доставкой в Екатеринбурге",
+    "catalogCategory": 977601,
+    "catalogLabel": "Профессиональная чистка ковров"
+  },
+  {
+    "path": "/puh-pero/",
+    "label": "Чистка и реставрация пухо-перьевых подушек с бесплатной доставкой",
+    "catalogCategory": 1005637,
+    "catalogLabel": "Чистка пуха и пера"
+  },
+  {
+    "path": "/rabota/",
+    "label": "Мы - \"Химчистка-прачечная \"Дружба\""
+  },
+  {
+    "path": "/rabota-dostavka/",
+    "label": "Работа на личном грузовом автомобиле в Екатеринбурге"
+  },
+  {
+    "path": "/techno_order/",
+    "label": "Каталог услуг химчистки"
+  }
+]

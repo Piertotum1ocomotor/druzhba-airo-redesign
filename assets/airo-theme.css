@@ -725,17 +725,9 @@ html body.airo-theme .airo-section.airo-hero .component-button.airo-contact-butt
   body.airo-theme .airo-header:has(.dr-cart-toggle) .airo-logo img { width: 104px; height: 34px; }
   body.airo-theme .airo-header:has(.dr-cart-toggle) .airo-city { font-size: 11px; padding-inline: 6px; }
 }
-/* Related service pages under the outerwear catalog. */
+/* Related service pages below the catalog cards. */
 .airo-catalog-page-links {
-  margin-top: 24px;
-  padding-top: 16px;
-  border-top: 1px solid #dce4e5;
-}
-
-.airo-catalog-page-links h3 {
-  margin: 0 0 10px;
-  color: var(--dr-muted);
-  font: 500 14px/1.4 var(--dr-font);
+  margin-top: 12px;
 }
 
 .airo-catalog-page-links-row {
@@ -793,6 +785,10 @@ html body.airo-theme .airo-section.airo-hero .component-button.airo-contact-butt
 .airo-catalog-page-links button:disabled {
   opacity: .35;
   cursor: default;
+}
+
+.airo-page-links-fit .airo-catalog-page-links-row > button {
+  display: none;
 }
 
 @media (hover: hover) {

@@ -1166,14 +1166,14 @@
     const shell = serviceCategory ? document.createElement('section') : filter?.closest('.b_block');
     const filterElement = filter?.closest('.element-item');
     if (!main || !shell || (!serviceCategory && (!block || !filterElement))) return;
-    const categories = featuredProduct ? [{id: 0, name: 'Все услуги'}, ...options.categories] : options.categories;
+    const categories = featuredSource ? [{id: 0, name: 'Все услуги'}, ...options.categories] : options.categories;
     let categoryId = serviceCategory;
     if (serviceCategory) shell.id = 'catalog';
     shell.classList.add('dr-catalog-shell');
     const header = document.createElement('header');
     header.className = 'dr-catalog-header';
     header.innerHTML = '<h2>Каталог</h2><p>Выберите вещи и добавьте их в корзину</p>';
-    const sourceTitle = featuredProduct && featuredSource.querySelector('.text-style-title')?.textContent.trim();
+    const sourceTitle = featuredSource?.querySelector('.text-style-title')?.textContent.trim();
     if (sourceTitle) header.querySelector('p').textContent = sourceTitle;
     const layout = document.createElement('div');
     layout.className = 'dr-catalog-layout';
@@ -1211,7 +1211,7 @@
     content.append(results, empty);
     layout.append(aside, content);
     shell.append(header, layout);
-    if (featuredProduct) {
+    if (featuredSource) {
       featuredSource.querySelector(':scope > a[name="price"]')?.remove();
       featuredSource.before(shell);
       for (const link of document.querySelectorAll('a[href="#price"]')) link.setAttribute('href', '#catalog');

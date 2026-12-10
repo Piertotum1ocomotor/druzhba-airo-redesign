@@ -186,32 +186,33 @@
       const catalog = main.querySelector('.dr-catalog-shell');
       if (!catalog || catalog.querySelector('.airo-catalog-page-links')) return;
       const products = catalog.querySelector('[data-b-id="PRODUCTS"]');
-      const outerwear = products?.querySelector(`[role="tabpanel"][data-tab-uid="${serviceCategories['/outerwear']}"]`);
-      const pages = pageCatalog.filter(page => /^\/outerwear\/[a-z0-9-]+\/?$/u.test(page.path));
-      if (!outerwear || !pages.length) return;
+      if (!products) return;
+      const pagesByCategory = new Map();
+      for (const page of pageCatalog) {
+        const nested = page.path.match(/^(\/[a-z0-9-]+)\/[a-z0-9-]+\/?$/u);
+        const category = page.catalogCategory || (nested && serviceCategories[nested[1]]);
+        if (!category) continue;
+        const pages = pagesByCategory.get(category) || [];
+        pages.push(page);
+        pagesByCategory.set(category, pages);
+      }
+      if (!pagesByCategory.size) return;
 
       const section = document.createElement('section');
       section.className = 'airo-catalog-page-links';
-      section.setAttribute('aria-labelledby', 'outerwear-service-pages-heading');
+      section.setAttribute('aria-label', 'Страницы услуг');
       section.innerHTML = `
-        <h3 id="outerwear-service-pages-heading">Подробнее об услугах</h3>
         <div class="airo-catalog-page-links-row">
-          <button type="button" aria-label="Предыдущие страницы" aria-controls="outerwear-service-pages" data-previous disabled><span aria-hidden="true">‹</span></button>
-          <ul id="outerwear-service-pages"></ul>
-          <button type="button" aria-label="Следующие страницы" aria-controls="outerwear-service-pages" data-next disabled><span aria-hidden="true">›</span></button>
+          <button type="button" aria-label="Предыдущие страницы" aria-controls="catalog-service-pages" data-previous disabled><span aria-hidden="true">‹</span></button>
+          <ul id="catalog-service-pages"></ul>
+          <button type="button" aria-label="Следующие страницы" aria-controls="catalog-service-pages" data-next disabled><span aria-hidden="true">›</span></button>
         </div>`;
       const list = section.querySelector('ul');
-      for (const page of pages) {
-        const item = document.createElement('li');
-        const link = document.createElement('a');
-        link.href = base + page.path;
-        link.textContent = page.label.replace(/\s+в Екатеринбурге$/u, '');
-        item.append(link);
-        list.append(item);
-      }
+      const row = list.parentElement;
       const previous = section.querySelector('[data-previous]');
       const next = section.querySelector('[data-next]');
       const updateControls = () => {
+        section.classList.toggle('airo-page-links-fit', list.scrollWidth <= row.clientWidth + 1);
         previous.disabled = list.scrollLeft < 2;
         next.disabled = list.scrollLeft + list.clientWidth >= list.scrollWidth - 2;
       };
@@ -222,13 +223,29 @@
       previous.addEventListener('click', () => scrollLinks(-1));
       next.addEventListener('click', () => scrollLinks(1));
       list.addEventListener('scroll', updateControls, {passive:true});
+      let shownCategory;
       const updateVisibility = () => {
-        section.hidden = outerwear.hidden || products.classList.contains('dr-catalog-native-hidden');
+        const active = products.querySelector('[role="tabpanel"][data-tab-uid]:not([hidden])');
+        const category = Number(active?.dataset.tabUid);
+        const pages = pagesByCategory.get(category);
+        section.hidden = !pages || products.classList.contains('dr-catalog-native-hidden');
+        if (section.hidden) return;
+        if (shownCategory !== category) {
+          shownCategory = category;
+          list.replaceChildren(...pages.map(page => {
+            const item = document.createElement('li');
+            const link = document.createElement('a');
+            link.href = base + page.path;
+            link.textContent = page.catalogLabel || page.label.replace(/\s+в Екатеринбурге$/u, '');
+            item.append(link);
+            return item;
+          }));
+          list.scrollLeft = 0;
+        }
         updateControls();
       };
       const observer = new MutationObserver(updateVisibility);
-      observer.observe(outerwear, {attributes:true, attributeFilter:['hidden']});
-      observer.observe(products, {attributes:true, attributeFilter:['class']});
+      observer.observe(products, {subtree:true, childList:true, attributes:true, attributeFilter:['hidden','class']});
       catalog.append(section);
       new ResizeObserver(updateControls).observe(list);
       updateVisibility();
