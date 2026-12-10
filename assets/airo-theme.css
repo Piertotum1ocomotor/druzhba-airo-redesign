@@ -390,6 +390,7 @@ html body.airo-theme .airo-hero-qr{width:100%!important;max-width:260px!importan
 html body.airo-theme .airo-hero-qr>.content-zone,html body.airo-theme .airo-hero-qr .elements-list{width:100%!important;max-width:100%!important;height:auto!important;min-height:0!important;padding:0!important;margin:0!important;gap:20px!important}
 html body.airo-theme .airo-hero-qr .element-item,html body.airo-theme .airo-hero-qr .element-content{position:relative!important;inset:auto!important;transform:none!important;translate:none!important;width:100%!important;max-width:100%!important;height:auto!important;min-height:0!important;padding:0!important;margin:0!important;flex:0 0 auto!important}
 html body.airo-theme .airo-hero-qr .element-text{font-size:16px!important;line-height:24px!important;text-align:left!important;color:#1f6f7a!important}
+html body.airo-theme .airo-hero-qr .element-text span{color:inherit!important}
 html body.airo-theme .airo-hero-qr .airo-qr-media-item{width:260px!important;max-width:100%!important;height:260px!important;min-height:260px!important}
 html body.airo-theme .airo-hero-qr .airo-qr-image{width:100%!important;height:260px!important;padding:0!important;border-radius:16px!important;background:#fff!important;overflow:hidden!important;mix-blend-mode:normal!important}
 html body.airo-theme .airo-hero-qr .airo-qr-image img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;mix-blend-mode:normal!important;filter:none!important}
@@ -429,6 +430,7 @@ html body.airo-theme .airo-hero .airo-subject-image{display:block!important;widt
  html body.airo-theme .airo-hero[data-airo-hero-variant="desktop"]{display:none!important}
  html body.airo-theme .airo-hero[data-airo-hero-variant="mobile"]{display:block!important}
  html body.airo-theme .airo-hero[data-airo-hero-variant="mobile"].airo-hero-has-media{display:grid!important}
+ html body.airo-theme .airo-hero[data-airo-hero-variant="mobile"] > .airo-hero-qr{margin-top:24px}
  html body.airo-theme .airo-hero h1.element-text{font-size:32px!important;line-height:36px!important;font-weight:600!important}
 }
 /* Named grid cells keep native anchor nodes out of auto-placement. */
@@ -493,7 +495,7 @@ html body.airo-theme .airo-qr-link{position:relative;display:block;width:100%;he
 html body.airo-theme .airo-qr-link:focus-visible{outline:3px solid var(--airo-primary);outline-offset:4px}
 @media(min-width:1024px){
   html body.airo-theme .airo-hero-form.airo-hero-has-qr{align-items:stretch!important}
-  html body.airo-theme .airo-hero-form.airo-hero-has-qr>.main-area{align-self:start!important;margin-block:0!important}
+  html body.airo-theme .airo-hero-form.airo-hero-has-qr>.main-area{align-self:end!important;margin-block:0!important}
   html body.airo-theme .airo-hero-form.airo-hero-has-qr>.airo-hero-qr{display:flex!important;align-self:stretch!important;padding-bottom:calc(32px * var(--airo-font-scale,1))}
   html body.airo-theme .airo-hero-form.airo-hero-has-qr .airo-hero-qr>.content-zone{display:flex!important}
   html body.airo-theme .airo-hero-form.airo-hero-has-qr .airo-hero-qr .elements-list{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:space-between!important;gap:12px!important}
@@ -654,8 +656,48 @@ html body.airo-theme .airo-section.airo-service-form > .main-area .flexbe-row:ha
 html body.airo-theme .airo-section.airo-service-form form.component-form {
   box-sizing: border-box; width: 100% !important; min-width: 0 !important; max-width: 100% !important;
 }
-html body.airo-theme .airo-section.airo-service-form .content-zone[data-id="652300"] {
-  --zonePadding: clamp(12px, 1.5vw, 22px) !important;
+html body.airo-theme .airo-service-form-panel {
+  box-sizing: border-box;
+  padding: clamp(16px, 2.5vw, 28px) !important;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 4px 20px rgb(23 49 54 / 6%);
+}
+html body.airo-theme .airo-service-form-panel > .bg-border {
+  display: none !important;
+}
+html body.airo-theme .airo-service-form-panel > .elements-list {
+  padding: 0 !important;
+}
+html body.airo-theme .airo-service-form-panel .text-style-subtitle,
+html body.airo-theme .airo-service-form-panel .text-style-subtitle span {
+  color: var(--airo-text) !important;
+  font-size: 20px !important;
+  font-weight: 600 !important;
+}
+html body.airo-theme .airo-service-form form.component-form .form-field-text__input {
+  box-sizing: border-box;
+  min-height: 54px !important;
+  border-radius: 14px !important;
+  padding-block: 12px !important;
+}
+html body.airo-theme .airo-service-form form.component-form .form-field-text__textarea {
+  min-height: 108px !important;
+}
+.airo-carpet-checklist {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.airo-carpet-checklist > li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.airo-carpet-checklist .airo-line-icon {
+  flex: 0 0 auto;
 }
 @media (min-width: 768px) {
   html body.airo-theme .airo-service-form:not(.airo-delivery-form) > .main-area .content-zone:has(h1) {

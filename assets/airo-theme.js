@@ -312,6 +312,43 @@
       }
     }
 
+    const qrImages = {
+      '/company': '18856798',
+      '/price': '18856850',
+      '/puh-pero': '49747237',
+    };
+    function normalizeContactPanel(block) {
+      const imageId = qrImages[localPath];
+      if (!imageId) return;
+      const qr = block.querySelector(`.component-image[data-img-id="${imageId}"]`);
+      const link = block.querySelector('.component-button a[href*="whatsapp.com/"], .component-button a[href*="t.me/"]');
+      const zone = link?.closest('.content-zone');
+      const mediaItem = qr?.closest('.element-item');
+      if (!zone || zone.querySelector('form, h1') || (!mediaItem && block.dataset.airoHeroVariant !== 'mobile')) return;
+      block.classList.add('airo-hero-has-qr');
+      if (mediaItem) {
+        const messenger = localPath === '/puh-pero' ? 'Telegram' : 'WhatsApp';
+        if (!zone.contains(mediaItem)) link.closest('.element-item').before(mediaItem);
+        mediaItem.classList.add('airo-qr-media-item');
+        qr.classList.add('airo-qr-image');
+        qr.querySelector('img')?.setAttribute('alt', `QR-код для заказа через ${messenger}`);
+        if (!qr.closest('a')) {
+          const qrLink = document.createElement('a');
+          qrLink.className = 'airo-qr-link';
+          qrLink.href = link.href;
+          qrLink.target = '_blank';
+          qrLink.rel = 'noopener';
+          qrLink.setAttribute('aria-label', `Открыть ${messenger}`);
+          qr.before(qrLink);
+          qrLink.append(qr);
+        }
+      }
+      const aside = document.createElement('aside');
+      aside.className = 'airo-hero-qr';
+      aside.append(zone);
+      block.append(aside);
+    }
+
     const normalizeHero = block => {
       if(block.dataset.airoHeroFlow)return;
       block.dataset.airoHeroFlow='true';
@@ -322,6 +359,21 @@
         while (text.nextNode()) {
           const node = text.currentNode;
           node.data = node.data.replace(/(^|\s)в\s+Екатеринбурге/gu, '$1в\u00a0Екатеринбурге');
+        }
+      }
+      if (localPath === '/himchistka-kovrov') {
+        const copy = block.querySelector('[data-id="992416"] .element-text');
+        if (copy) {
+          const list = document.createElement('ul');
+          list.className = 'airo-carpet-checklist';
+          for (const node of copy.childNodes) {
+            const value = node.textContent.trim();
+            if (!value) continue;
+            const item = document.createElement('li');
+            item.append(lineIcon('check'), value);
+            list.append(item);
+          }
+          copy.replaceChildren(list);
         }
       }
       const textileLead = 'Почистим от пятен и пыли,';
@@ -337,27 +389,7 @@
       if(inlineForm){
         block.classList.add('airo-hero-form');inlineForm.classList.add('airo-hero-inline-form');
         for(const link of block.querySelectorAll('a[href*="t.me/"]')){const zone=link.closest('.content-zone');if(zone && !zone.querySelector('form,h1'))zone.classList.add('airo-hero-contact-zone');}
-        const qr=block.querySelector('.component-image[data-img-id="49747237"]');
-        const zone=qr?.closest('.content-zone');
-        if(zone && !zone.querySelector('form,h1')){
-          block.classList.add('airo-hero-has-qr');
-          const aside=document.createElement('aside');aside.className='airo-hero-qr';
-          const mediaItem=qr.closest('.element-item');mediaItem?.classList.add('airo-qr-media-item');
-          qr.classList.add('airo-qr-image');
-          if(localPath==='/puh-pero')qr.querySelector('img')?.setAttribute('alt','QR-код для заказа через Telegram');
-          const telegram = zone.querySelector('a[href*="t.me/"]');
-          if (telegram && !qr.closest('a')) {
-            const qrLink = document.createElement('a');
-            qrLink.className = 'airo-qr-link';
-            qrLink.href = telegram.href;
-            qrLink.target = '_blank';
-            qrLink.rel = 'noopener';
-            qrLink.setAttribute('aria-label', 'Открыть Telegram');
-            qr.before(qrLink);
-            qrLink.append(qr);
-          }
-          aside.append(zone);block.append(aside);
-        }
+        normalizeContactPanel(block);
       }
 
       for(const box of block.querySelectorAll('.elements-list--container')){
@@ -422,6 +454,7 @@
       if ((localPath === '/rabota-dostavka' && block.dataset.id === '825963')
           || (localPath === '/delivery_order' && block.dataset.id === '769335577')) {
         block.classList.add('airo-service-form');
+        block.querySelector('form.component-form')?.closest('.content-zone')?.classList.add('airo-service-form-panel');
         if (localPath === '/delivery_order') block.classList.add('airo-delivery-form');
         else block.querySelector('.form-submit .component-button:has(.btn-icon)')?.classList.add('airo-contact-button');
       }

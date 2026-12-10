@@ -1154,6 +1154,12 @@
     return card;
   }
 
+  const catalogCategoryIcons = {
+    0: 'all',
+    409298: 'outerwear', 409299: 'clothes', 977601: 'carpets', 1005647: 'shoes',
+    1005639: 'textile', 1005637: 'feathers', 1005641: 'furniture',
+  };
+
   function installCatalog() {
     if (!document.body.classList.contains('dr-catalog-page') || document.querySelector('.dr-catalog-shell')) return;
     const main = document.querySelector('.container-list');
@@ -1190,9 +1196,10 @@
       for (const category of categories) {
         const button = document.createElement('button');
         button.type = 'button';
-        button.className = 'filter-btn filter-label';
+        button.className = 'filter-btn';
         button.dataset.category = String(category.id);
-        button.textContent = category.name;
+        const icon = catalogCategoryIcons[category.id];
+        button.innerHTML = `${icon ? `<span class="filter-icon" aria-hidden="true"><svg viewBox="0 0 100 100" focusable="false"><use href="${base}/assets/catalog-category-icons.svg#${icon}"></use></svg></span>` : ''}<span class="filter-label">${escape(category.name)}</span>`;
         categoryButtons.append(button);
       }
       aside.append(categoryButtons);
@@ -1230,6 +1237,7 @@
     const buttons = [...(block ? filter : categoryButtons).querySelectorAll('.filter-btn')];
     for (const button of buttons) {
       if (!block) continue;
+      button.querySelector('.filter-icon')?.setAttribute('aria-hidden', 'true');
       button.setAttribute('role', 'button');
       button.tabIndex = 0;
       button.addEventListener('keydown', event => {

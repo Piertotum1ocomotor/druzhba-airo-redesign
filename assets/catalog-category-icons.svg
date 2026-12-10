@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="all" viewBox="0 0 100 100">
+    <path d="M18 18h25v25H18z M57 18h25v25H57z M18 57h25v25H18z M57 57h25v25H57z" fill="#fff" stroke="#0098c3" stroke-width="5" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="outerwear" viewBox="0 0 100 100">
+    <g stroke="#0098c3" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M40 20c0 0 10 8 20 0l20 10 5 30-12 3-5-18v40c0 3-2 5-5 5H37c-3 0-5-2-5-5V45l-5 18-12-3 5-30z" fill="#fff"/>
+    <path d="M40 20l10 15 10-15M50 35v55M32 55h36" fill="none"/>
+    </g>
+  </symbol>
+  <symbol id="clothes" viewBox="0 0 100 100">
+    <path d="M 33 24 C 41 18, 59 18, 67 24" fill="none" stroke="#0098c3" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M 33 24 C 33 24, 50 38, 67 24 L 87 34 L 79 52 L 69 47 L 69 85 C 69 88, 67 90, 64 90 L 36 90 C 33 90, 31 88, 31 85 L 31 47 L 21 52 L 13 34 Z" fill="#ffffff" stroke="#0098c3" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  </symbol>
+  <symbol id="carpets" viewBox="0 0 100 100">
+    <g stroke="#0098c3" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M25 25h50v50H25z" fill="#ffffff" />
+    <path d="M35 35h30v30H35zm15 5l10 10-10 10-10-10z" fill="none" />
+    <path d="M30 25v-10m10 10v-10m10 10v-10m10 10v-10m10 10v-10M30 75v10m10-10v10m10-10v10m10-10v10m10-10v10" fill="none" />
+    <path d="M85 15v10M80 20h10M15 75v10M10 80h10" fill="none" />
+    </g>
+  </symbol>
+  <symbol id="shoes" viewBox="0 0 100 100">
+    <g stroke="#0098c3" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M25 75 V35 c0-5 5-10 10-10 h10 c5 0 8 2 10 5 l-5 15 l20 10 c10 5 15 10 15 20 H25z" fill="#ffffff"/>
+    <path d="M20 75h65v5c0 3-3 5-5 5H25c-3 0-5-2-5-5v-5z" fill="#ffffff"/>
+    <path d="M41 35a4 4 0 10-8 0 4 4 0 008 0z M25 60 q15-10 35 0" fill="none"/>
+    <path d="M85 20v10m-5-5h10 M15 20v10m-5-5h10" fill="none"/>
+    </g>
+  </symbol>
+  <symbol id="textile" viewBox="0 0 100 100">
+    <g stroke="#0098c3" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M15 70h70v5c0 5-5 10-10 10H25c-5 0-10-5-10-10v-5z" fill="#ffffff"/>
+    <path d="M20 55h60v10c0 3-2 5-5 5H25c-3 0-5-2-5-5v-10z" fill="#ffffff"/>
+    <path d="M25 35c0-5 5-10 10-10h30c5 0 10 5 10 10v10c0 5-5 10-10 10H35c-5 0-10-5-10-10z" fill="#ffffff"/>
+    <path d="M35 25v30m30-30v30 M20 63h60 M15 78h70 M85 15v10m-5-5h10 M15 15v10m-5-5h10" fill="none"/>
+    </g>
+  </symbol>
+  <symbol id="feathers" viewBox="0 0 100 100">
+    <g stroke="#0098c3" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M80 20 C90 35 75 55 60 60 L65 55 C50 70 30 75 20 80 C30 65 35 50 40 45 L35 50 C50 30 65 15 80 20 Z" fill="#ffffff"/>
+    <path d="M15 85 C35 65 55 45 80 20" fill="none"/>
+    <path d="M30 15v10m-5-5h10 M85 75v10m-5-5h10" fill="none"/>
+    </g>
+  </symbol>
+  <symbol id="furniture" viewBox="0 0 100 100">
+    <g stroke="#0098c3" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M25 60V25c0-6 5-10 10-10h30c5 0 10 4 10 10v35z" fill="#ffffff"/>
+    <path d="M25 55h50v5c0 5-5 10-10 10H35c-5 0-10-5-10-10z" fill="#ffffff"/>
+    <path d="M25 40h-5c-3 0-5 2-5 5v20c0 3 2 5 5 5h5z" fill="#ffffff"/>
+    <path d="M75 40h5c3 0 5 2 5 5v20c0 3-2 5-5 5h-5z" fill="#ffffff"/>
+    <path d="M30 70l-5 15m45-15l5 15" fill="none"/>
+    <path d="M85 15v10m-5-5h10 M15 15v10m-5-5h10" fill="none"/>
+    </g>
+  </symbol>
+</svg>
