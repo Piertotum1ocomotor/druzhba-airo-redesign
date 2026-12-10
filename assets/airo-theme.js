@@ -181,6 +181,59 @@
       }
     };
 
+    const installCatalogPageLinks = () => {
+      if (localPath !== '/order' || !pageCatalog.length) return;
+      const catalog = main.querySelector('.dr-catalog-shell');
+      if (!catalog || catalog.querySelector('.airo-catalog-page-links')) return;
+      const products = catalog.querySelector('[data-b-id="PRODUCTS"]');
+      const outerwear = products?.querySelector(`[role="tabpanel"][data-tab-uid="${serviceCategories['/outerwear']}"]`);
+      const pages = pageCatalog.filter(page => /^\/outerwear\/[a-z0-9-]+\/?$/u.test(page.path));
+      if (!outerwear || !pages.length) return;
+
+      const section = document.createElement('section');
+      section.className = 'airo-catalog-page-links';
+      section.setAttribute('aria-labelledby', 'outerwear-service-pages-heading');
+      section.innerHTML = `
+        <h3 id="outerwear-service-pages-heading">Подробнее об услугах</h3>
+        <div class="airo-catalog-page-links-row">
+          <button type="button" aria-label="Предыдущие страницы" aria-controls="outerwear-service-pages" data-previous disabled><span aria-hidden="true">‹</span></button>
+          <ul id="outerwear-service-pages"></ul>
+          <button type="button" aria-label="Следующие страницы" aria-controls="outerwear-service-pages" data-next disabled><span aria-hidden="true">›</span></button>
+        </div>`;
+      const list = section.querySelector('ul');
+      for (const page of pages) {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = base + page.path;
+        link.textContent = page.label.replace(/\s+в Екатеринбурге$/u, '');
+        item.append(link);
+        list.append(item);
+      }
+      const previous = section.querySelector('[data-previous]');
+      const next = section.querySelector('[data-next]');
+      const updateControls = () => {
+        previous.disabled = list.scrollLeft < 2;
+        next.disabled = list.scrollLeft + list.clientWidth >= list.scrollWidth - 2;
+      };
+      const scrollLinks = direction => {
+        const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+        list.scrollBy({left: direction * list.clientWidth, behavior});
+      };
+      previous.addEventListener('click', () => scrollLinks(-1));
+      next.addEventListener('click', () => scrollLinks(1));
+      list.addEventListener('scroll', updateControls, {passive:true});
+      const updateVisibility = () => {
+        section.hidden = outerwear.hidden || products.classList.contains('dr-catalog-native-hidden');
+        updateControls();
+      };
+      const observer = new MutationObserver(updateVisibility);
+      observer.observe(outerwear, {attributes:true, attributeFilter:['hidden']});
+      observer.observe(products, {attributes:true, attributeFilter:['class']});
+      catalog.append(section);
+      new ResizeObserver(updateControls).observe(list);
+      updateVisibility();
+    };
+
     // Responsive copies keep their own native forms and action IDs, but share one hero role.
     const promoteHeading = node => {
       if(!node || node.tagName==='H1')return node;
@@ -477,7 +530,7 @@
       document.addEventListener('click',event=>{if(!header.contains(event.target))close();});
     }
     // Catalog hydration may move the native PRODUCTS block into its filter shell.
-    const protect=()=>{for(const header of main.querySelectorAll('[data-b-id="HEADER"],.header-area'))header.classList.add('airo-native-header');annotate();document.querySelectorAll('.dr-catalog-shell').forEach(el=>el.classList.remove('airo-section','airo-cards-section'));installPageLinks();normalizeLinks();restoreInitialAnchor();};
+    const protect=()=>{for(const header of main.querySelectorAll('[data-b-id="HEADER"],.header-area'))header.classList.add('airo-native-header');annotate();document.querySelectorAll('.dr-catalog-shell').forEach(el=>el.classList.remove('airo-section','airo-cards-section'));installPageLinks();installCatalogPageLinks();normalizeLinks();restoreInitialAnchor();};
     protect();new MutationObserver(protect).observe(main,{childList:true,subtree:true});
     fetch('/druzhba-airo-redesign/_s/druzhba-pages.json?v='+encodeURIComponent(version),{cache:'no-store'}).then(response=>response.ok?response.json():[]).then(pages=>{pageCatalog=pages;protect();}).catch(()=>{});
     window.addEventListener('hashchange',()=>{

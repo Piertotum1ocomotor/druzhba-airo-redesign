@@ -725,3 +725,85 @@ html body.airo-theme .airo-section.airo-hero .component-button.airo-contact-butt
   body.airo-theme .airo-header:has(.dr-cart-toggle) .airo-logo img { width: 104px; height: 34px; }
   body.airo-theme .airo-header:has(.dr-cart-toggle) .airo-city { font-size: 11px; padding-inline: 6px; }
 }
+/* Related service pages under the outerwear catalog. */
+.airo-catalog-page-links {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #dce4e5;
+}
+
+.airo-catalog-page-links h3 {
+  margin: 0 0 10px;
+  color: var(--dr-muted);
+  font: 500 14px/1.4 var(--dr-font);
+}
+
+.airo-catalog-page-links-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.airo-catalog-page-links ul {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 8px;
+  overflow-x: auto;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: #cedcde transparent;
+}
+
+.airo-catalog-page-links li {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+
+.airo-catalog-page-links a {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  max-width: min(78vw, 340px);
+  min-height: 40px;
+  padding: 7px 13px;
+  border: 1px solid #dce4e5;
+  border-radius: 20px;
+  color: var(--dr-text);
+  font: 400 14px/1.4 var(--dr-font);
+  text-decoration: none;
+}
+
+.airo-catalog-page-links button {
+  flex: 0 0 36px;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--dr-primary);
+  font: 400 26px/1 var(--dr-font);
+  cursor: pointer;
+}
+
+.airo-catalog-page-links button:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .airo-catalog-page-links :is(a:hover, button:enabled:hover) {
+    background: #e8efef;
+    color: var(--dr-primary);
+  }
+}
+
+@media (max-width: 767px) {
+  .airo-catalog-page-links-row > button {
+    display: none;
+  }
+}
